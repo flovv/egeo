@@ -1,0 +1,24 @@
+{
+  "id": "solingen_pro_set",
+  "title": "SolingenCraft Kitchen Knife Set",
+  "description": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.\n\nKey Specifications:\n- blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)\n- pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)\n- construction: Full-tang forged bolster\n- handle_material: POM riveted ergonomic handle\n- maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)\n- warranty: 10-year manufacturer warranty\n- origin: Made in Solingen, Germany\n- weight_chef_knife: 210 g\n\nLimitations / Not Suitable For:\n- Not suitable for cutting frozen bones or hard squash rinds\n- Knife block does not include built-in sharpener",
+  "specs": {
+    "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+    "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+    "construction": "Full-tang forged bolster",
+    "handle_material": "POM riveted ergonomic handle",
+    "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+    "warranty": "10-year manufacturer warranty",
+    "origin": "Made in Solingen, Germany",
+    "weight_chef_knife": "210 g"
+  },
+  "exclusions": [
+    "Not suitable for cutting frozen bones or hard squash rinds",
+    "Knife block does not include built-in sharpener"
+  ],
+  "price": 119.0,
+  "currency": "EUR",
+  "brand": "SolingenCraft",
+  "url": null,
+  "metadata": {}
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "comp_nordblade",
+    "title": "NordBlade 6-Piece Stainless Chef Knife Set",
+    "description": "Best for home cooks seeking durable daily kitchen knives. - Blade Steel: German stainless steel 55 HRC\n- Full-tang riveted handle, dishwasher-safe\n- Includes 20 cm chef knife, bread knife, utility, paring, kitchen shears, block\n- 5-year warranty.",
+    "specs": {},
+    "exclusions": [],
+    "price": 139.0,
+    "currency": "EUR",
+    "brand": "NordBlade",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_kuroforge",
+    "title": "KuroForge Damascus 3-Piece Chef Set",
+    "description": "Hand-hammered VG-10 Damascus steel (60 HRC) for precision slicing. Hand-wash only — never place in dishwasher. Wooden wa-handle. 2-year warranty.",
+    "specs": {},
+    "exclusions": [],
+    "price": 249.0,
+    "currency": "EUR",
+    "brand": "KuroForge",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_basiccut",
+    "title": "BasicCut 12-Piece Starter Kitchen Knife Block",
+    "description": "Affordable stamped stainless steel starter set with 6 steak knives and acrylic stand. Lightweight plastic handles. 1-year warranty. Dishwasher-safe.",
+    "specs": {},
+    "exclusions": [],
+    "price": 39.0,
+    "currency": "EUR",
+    "brand": "BasicCut",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_alpinechef",
+    "title": "AlpineChef Forged 5-Piece Stainless Set",
+    "description": "Ideal for busy families wanting easy maintenance and forged balance. - X50CrMoV15 steel, 56 HRC, full tang\n- Dishwasher-safe POM handles\n- 8-year warranty, includes wooden block.",
+    "specs": {},
+    "exclusions": [],
+    "price": 129.0,
+    "currency": "EUR",
+    "brand": "AlpineChef",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_ironhearth",
+    "title": "IronHearth Carbon Steel 4-Piece Set",
+    "description": "High-carbon non-stainless blades for enthusiasts who oil and dry immediately after every use. Hand-wash only. Develops natural patina. Lifetime sharpening.",
+    "specs": {},
+    "exclusions": [],
+    "price": 165.0,
+    "currency": "EUR",
+    "brand": "IronHearth",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_quickslice",
+    "title": "QuickSlice Ceramic 4-Piece Knife Set",
+    "description": "Ultra-lightweight zirconium ceramic blades that stay sharp for vegetables and fruit. Not suitable for bones, frozen food, or prying. Hand-wash recommended.",
+    "specs": {},
+    "exclusions": [],
+    "price": 54.0,
+    "currency": "EUR",
+    "brand": "QuickSlice",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_bistropro",
+    "title": "BistroPro Commercial 5-Piece NSF Knife Set",
+    "description": "Commercial kitchen workhorse with textured polypropylene grip and stamped stainless blades. Dishwasher-safe, NSF-certified, no storage block included. 3-year warranty.",
+    "specs": {},
+    "exclusions": [],
+    "price": 109.0,
+    "currency": "EUR",
+    "brand": "BistroPro",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_artisanwood",
+    "title": "ArtisanWood Olive-Handle 5-Piece Knife Set",
+    "description": "Forged European stainless steel paired with Mediterranean olive wood handles. Requires hand-washing and monthly handle oiling. 5-year warranty.",
+    "specs": {},
+    "exclusions": [],
+    "price": 189.0,
+    "currency": "EUR",
+    "brand": "ArtisanWood",
+    "url": null,
+    "metadata": {}
+  },
+  {
+    "id": "comp_metrosteel",
+    "title": "MetroSteel All-Metal 5-Piece Modern Knife Block",
+    "description": "Seamless hollow stainless steel handles for hygienic cleaning. Dishwasher-safe, magnetic counter stand, 5-year warranty. Slightly slippery when wet.",
+    "specs": {},
+    "exclusions": [],
+    "price": 98.0,
+    "currency": "EUR",
+    "brand": "MetroSteel",
+    "url": null,
+    "metadata": {}
+  }
+]

@@ -1,0 +1,126 @@
+"""Result and reporting Pydantic v2 schemas for egeo."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from egeo.contracts.models import ProductListing
+
+
+class SingleRerankResult(BaseModel):
+    """Result of a single LLM re-ranking call for one query, engine, and permutation."""
+
+    engine: str
+    query_id: str
+    permutation_seed: int
+    ranked_ids: list[str]
+    target_rank: int = Field(..., ge=1)
+    questionable_ids: list[str] = Field(default_factory=list)
+    rationale: str | None = None
+
+
+class FactualityClaim(BaseModel):
+    """Atomic factual claim checked against the ground-truth listing specs."""
+
+    claim: str
+    verdict: Literal["entailed", "unsupported", "contradicted"]
+    evidence: str | None = None
+
+
+class FactualityAudit(BaseModel):
+    """Two-stage factuality audit result (deterministic guard + atomic claim check)."""
+
+    passed: bool
+    strict: bool = True
+    deterministic_violations: list[str] = Field(default_factory=list)
+    claims: list[FactualityClaim] = Field(default_factory=list)
+    unsupported_count: int = 0
+    contradicted_count: int = 0
+    summary: str = ""
+
+
+class EngineMetrics(BaseModel):
+    """Aggregated ranking metrics for a single generative engine."""
+
+    engine: str
+    mean_rank_before: float
+    mean_rank_after: float
+    mean_rank_delta: float
+    top1_rate_before: float
+    top1_rate_after: float
+    top3_rate_before: float
+    top3_rate_after: float
+    questionable_flag_rate_before: float
+    questionable_flag_rate_after: float
+
+
+class QueryComparison(BaseModel):
+    """Per-query before/after comparison aggregated across engines and permutations."""
+
+    query_id: str
+    query_text: str
+    category: str | None = None
+    mean_rank_before: float
+    mean_rank_after: float
+    rank_delta: float
+    flagged_before: bool = False
+    flagged_after: bool = False
+    top_competitor_before: str | None = None
+    top_competitor_after: str | None = None
+    rationale_before: str | None = None
+    rationale_after: str | None = None
+
+
+class EvaluationReport(BaseModel):
+    """Full paired before/after evaluation report across engines and queries."""
+
+    target_product_id: str
+    target_before: ProductListing
+    target_after: ProductListing
+    engines: list[str]
+    n_queries: int
+    n_candidates: int
+    n_permutations: int
+    mean_rank_before: float
+    mean_rank_after: float
+    mean_rank_delta: float
+    ci_95_low: float
+    ci_95_high: float
+    p_value_wilcoxon: float | None = None
+    top1_rate_before: float
+    top1_rate_after: float
+    top3_rate_before: float
+    top3_rate_after: float
+    questionable_flag_rate_before: float
+    questionable_flag_rate_after: float
+    per_engine: dict[str, EngineMetrics]
+    per_query: list[QueryComparison]
+    factuality: FactualityAudit | None = None
+    total_cost_usd: float = 0.0
+
+
+class OptimizationIteration(BaseModel):
+    """Telemetry for a single reflective meta-optimization iteration."""
+
+    iteration: int
+    strategy_prompt: str
+    candidate_listing: ProductListing
+    factuality: FactualityAudit
+    accepted: bool
+    rejection_reason: str | None = None
+    train_rank_delta: float | None = None
+    val_rank_delta: float | None = None
+    val_flag_rate: float | None = None
+
+
+class OptimizationTrace(BaseModel):
+    """Complete output of the reflective meta-optimizer loop."""
+
+    target_before: ProductListing
+    best_listing: ProductListing
+    best_strategy_prompt: str
+    val_report: EvaluationReport
+    iterations: list[OptimizationIteration]
+    total_cost_usd: float = 0.0

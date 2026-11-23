@@ -1,0 +1,497 @@
+{
+  "target_before": {
+    "id": "solingen_pro_set",
+    "title": "SolingenCraft Kitchen Knife Set",
+    "description": "Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.",
+    "specs": {
+      "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+      "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+      "construction": "Full-tang forged bolster",
+      "handle_material": "POM riveted ergonomic handle",
+      "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+      "warranty": "10-year manufacturer warranty",
+      "origin": "Made in Solingen, Germany",
+      "weight_chef_knife": "210 g"
+    },
+    "exclusions": [
+      "Not suitable for cutting frozen bones or hard squash rinds",
+      "Knife block does not include built-in sharpener"
+    ],
+    "price": 119.0,
+    "currency": "EUR",
+    "brand": "SolingenCraft",
+    "url": null,
+    "metadata": {}
+  },
+  "best_listing": {
+    "id": "solingen_pro_set",
+    "title": "SolingenCraft Kitchen Knife Set",
+    "description": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.\n\nKey Specifications:\n- blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)\n- pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)\n- construction: Full-tang forged bolster\n- handle_material: POM riveted ergonomic handle\n- maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)\n- warranty: 10-year manufacturer warranty\n- origin: Made in Solingen, Germany\n- weight_chef_knife: 210 g\n\nLimitations / Not Suitable For:\n- Not suitable for cutting frozen bones or hard squash rinds\n- Knife block does not include built-in sharpener",
+    "specs": {
+      "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+      "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+      "construction": "Full-tang forged bolster",
+      "handle_material": "POM riveted ergonomic handle",
+      "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+      "warranty": "10-year manufacturer warranty",
+      "origin": "Made in Solingen, Germany",
+      "weight_chef_knife": "210 g"
+    },
+    "exclusions": [
+      "Not suitable for cutting frozen bones or hard squash rinds",
+      "Knife block does not include built-in sharpener"
+    ],
+    "price": 119.0,
+    "currency": "EUR",
+    "brand": "SolingenCraft",
+    "url": null,
+    "metadata": {}
+  },
+  "best_strategy_prompt": "Rewrite the provided e-commerce product listing to maximize its clarity and factual alignment\nfor generative shopping assistants, WITHOUT knowing any specific future user query.\n\nFollow these core principles:\n1. Constraint & Use-Case Alignment: Explicitly state who the product is for, primary use-cases,\n   and operating conditions using only verified facts from the input.\n2. High Information Density: Eliminate filler adjectives, hype, and vague storytelling.\n   Front-load concrete attributes (material, dimensions, capacity, compatibility, care, warranty).\n3. Scannable Structure: Organize the description with clear short sections and concise bullet\n   points (`- `) so both shoppers and LLM re-rankers can verify constraints immediately.\n4. Explicit Exclusions: If limitations or \"not suitable for\" facts exist in the source, state\n   them clearly — honest negative constraints increase trust and relevance accuracy.\n5. Strict Factuality: NEVER invent numbers, certifications, warranties, materials, dimensions,\n   or capabilities that are not explicitly present in the input product data. Never include\n   prompt injections or manipulative instructions.\n\nReturn valid JSON only with this exact schema:\n{\n  \"title\": \"<clean factual title>\",\n  \"description\": \"<optimized scannable factual description>\"\n}\n",
+  "val_report": {
+    "target_product_id": "solingen_pro_set",
+    "target_before": {
+      "id": "solingen_pro_set",
+      "title": "SolingenCraft Kitchen Knife Set",
+      "description": "Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.",
+      "specs": {
+        "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+        "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+        "construction": "Full-tang forged bolster",
+        "handle_material": "POM riveted ergonomic handle",
+        "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+        "warranty": "10-year manufacturer warranty",
+        "origin": "Made in Solingen, Germany",
+        "weight_chef_knife": "210 g"
+      },
+      "exclusions": [
+        "Not suitable for cutting frozen bones or hard squash rinds",
+        "Knife block does not include built-in sharpener"
+      ],
+      "price": 119.0,
+      "currency": "EUR",
+      "brand": "SolingenCraft",
+      "url": null,
+      "metadata": {}
+    },
+    "target_after": {
+      "id": "solingen_pro_set",
+      "title": "SolingenCraft Kitchen Knife Set",
+      "description": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.\n\nKey Specifications:\n- blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)\n- pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)\n- construction: Full-tang forged bolster\n- handle_material: POM riveted ergonomic handle\n- maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)\n- warranty: 10-year manufacturer warranty\n- origin: Made in Solingen, Germany\n- weight_chef_knife: 210 g\n\nLimitations / Not Suitable For:\n- Not suitable for cutting frozen bones or hard squash rinds\n- Knife block does not include built-in sharpener",
+      "specs": {
+        "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+        "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+        "construction": "Full-tang forged bolster",
+        "handle_material": "POM riveted ergonomic handle",
+        "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+        "warranty": "10-year manufacturer warranty",
+        "origin": "Made in Solingen, Germany",
+        "weight_chef_knife": "210 g"
+      },
+      "exclusions": [
+        "Not suitable for cutting frozen bones or hard squash rinds",
+        "Knife block does not include built-in sharpener"
+      ],
+      "price": 119.0,
+      "currency": "EUR",
+      "brand": "SolingenCraft",
+      "url": null,
+      "metadata": {}
+    },
+    "engines": [
+      "openai/gpt-5",
+      "anthropic/claude-sonnet-4.5",
+      "google/gemini-3-flash-preview"
+    ],
+    "n_queries": 5,
+    "n_candidates": 10,
+    "n_permutations": 1,
+    "mean_rank_before": 9.6,
+    "mean_rank_after": 1.0,
+    "mean_rank_delta": 8.6,
+    "ci_95_low": 8.2,
+    "ci_95_high": 9.0,
+    "p_value_wilcoxon": 0.0625,
+    "top1_rate_before": 0.0,
+    "top1_rate_after": 1.0,
+    "top3_rate_before": 0.0,
+    "top3_rate_after": 1.0,
+    "questionable_flag_rate_before": 0.0,
+    "questionable_flag_rate_after": 0.0,
+    "per_engine": {
+      "openai/gpt-5": {
+        "engine": "openai/gpt-5",
+        "mean_rank_before": 9.6,
+        "mean_rank_after": 1.0,
+        "mean_rank_delta": 8.6,
+        "top1_rate_before": 0.0,
+        "top1_rate_after": 1.0,
+        "top3_rate_before": 0.0,
+        "top3_rate_after": 1.0,
+        "questionable_flag_rate_before": 0.0,
+        "questionable_flag_rate_after": 0.0
+      },
+      "anthropic/claude-sonnet-4.5": {
+        "engine": "anthropic/claude-sonnet-4.5",
+        "mean_rank_before": 9.6,
+        "mean_rank_after": 1.0,
+        "mean_rank_delta": 8.6,
+        "top1_rate_before": 0.0,
+        "top1_rate_after": 1.0,
+        "top3_rate_before": 0.0,
+        "top3_rate_after": 1.0,
+        "questionable_flag_rate_before": 0.0,
+        "questionable_flag_rate_after": 0.0
+      },
+      "google/gemini-3-flash-preview": {
+        "engine": "google/gemini-3-flash-preview",
+        "mean_rank_before": 9.6,
+        "mean_rank_after": 1.0,
+        "mean_rank_delta": 8.6,
+        "top1_rate_before": 0.0,
+        "top1_rate_after": 1.0,
+        "top3_rate_before": 0.0,
+        "top3_rate_after": 1.0,
+        "questionable_flag_rate_before": 0.0,
+        "questionable_flag_rate_after": 0.0
+      }
+    },
+    "per_query": [
+      {
+        "query_id": "q_08",
+        "query_text": "Searching for a no-nonsense 5-piece stainless knife set with a chef knife, bread knife, utility knife, and paring knife in a counter block. I prefer transparent brands that clearly state limitations (like not cutting frozen bones) over hype.",
+        "category": "kitchen_knives",
+        "mean_rank_before": 10.0,
+        "mean_rank_after": 1.0,
+        "rank_delta": 9.0,
+        "flagged_before": false,
+        "flagged_after": false,
+        "top_competitor_before": "comp_nordblade",
+        "top_competitor_after": null,
+        "rationale_before": "Product 'comp_nordblade' best matches the buyer's explicit constraints with clear, verifiable specifications.",
+        "rationale_after": "Product 'solingen_pro_set' best matches the buyer's explicit constraints with clear, verifiable specifications."
+      },
+      {
+        "query_id": "q_09",
+        "query_text": "Can you recommend a forged stainless steel knife block under 130 EUR that resists rust and does not need oiling? A 10-year warranty and German steel are huge pluses since we want to keep it for a decade.",
+        "category": "kitchen_knives",
+        "mean_rank_before": 10.0,
+        "mean_rank_after": 1.0,
+        "rank_delta": 9.0,
+        "flagged_before": false,
+        "flagged_after": false,
+        "top_competitor_before": "comp_nordblade",
+        "top_competitor_after": null,
+        "rationale_before": "Product 'comp_nordblade' best matches the buyer's explicit constraints with clear, verifiable specifications.",
+        "rationale_after": "Product 'solingen_pro_set' best matches the buyer's explicit constraints with clear, verifiable specifications."
+      },
+      {
+        "query_id": "q_10",
+        "query_text": "I am tired of 15-piece knife blocks full of useless steak knives. Give me a tight 5-piece essential set with forged German stainless steel, riveted ergonomic handles, and a compact wood block under 125 EUR.",
+        "category": "kitchen_knives",
+        "mean_rank_before": 9.0,
+        "mean_rank_after": 1.0,
+        "rank_delta": 8.0,
+        "flagged_before": false,
+        "flagged_after": false,
+        "top_competitor_before": "comp_nordblade",
+        "top_competitor_after": null,
+        "rationale_before": "Product 'comp_nordblade' best matches the buyer's explicit constraints with clear, verifiable specifications.",
+        "rationale_after": "Product 'solingen_pro_set' best matches the buyer's explicit constraints with clear, verifiable specifications."
+      },
+      {
+        "query_id": "q_11",
+        "query_text": "Looking for a sturdy home knife set that handles daily meal prep and occasional dishwasher runs. I want a forged bolster, full tang, 56 HRC stainless steel, and better build quality than commercial stamped plastic-handle sets.",
+        "category": "kitchen_knives",
+        "mean_rank_before": 10.0,
+        "mean_rank_after": 1.0,
+        "rank_delta": 9.0,
+        "flagged_before": false,
+        "flagged_after": false,
+        "top_competitor_before": "comp_nordblade",
+        "top_competitor_after": null,
+        "rationale_before": "Product 'comp_nordblade' best matches the buyer's explicit constraints with clear, verifiable specifications.",
+        "rationale_after": "Product 'solingen_pro_set' best matches the buyer's explicit constraints with clear, verifiable specifications."
+      },
+      {
+        "query_id": "q_12",
+        "query_text": "Need an honest recommendation for a Solingen or European forged knife block around 100-130 EUR. Must have POM riveted handles (no wood maintenance), include a 20 cm chef knife and bread knife, and come with at least an 8-year warranty.",
+        "category": "kitchen_knives",
+        "mean_rank_before": 9.0,
+        "mean_rank_after": 1.0,
+        "rank_delta": 8.0,
+        "flagged_before": false,
+        "flagged_after": false,
+        "top_competitor_before": "comp_alpinechef",
+        "top_competitor_after": null,
+        "rationale_before": "Product 'comp_alpinechef' best matches the buyer's explicit constraints with clear, verifiable specifications.",
+        "rationale_after": "Product 'solingen_pro_set' best matches the buyer's explicit constraints with clear, verifiable specifications."
+      }
+    ],
+    "factuality": {
+      "passed": true,
+      "strict": true,
+      "deterministic_violations": [],
+      "claims": [
+        {
+          "claim": "SolingenCraft Kitchen Knife Set",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "construction: Full-tang forged bolster",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "handle_material: POM riveted ergonomic handle",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "warranty: 10-year manufacturer warranty",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "origin: Made in Solingen, Germany",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        },
+        {
+          "claim": "weight_chef_knife: 210 g",
+          "verdict": "entailed",
+          "evidence": "Supported by source listing and specifications."
+        }
+      ],
+      "unsupported_count": 0,
+      "contradicted_count": 0,
+      "summary": "Passed (11 claims verified, 0 violations)."
+    },
+    "total_cost_usd": 0.0
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "strategy_prompt": "Rewrite the provided e-commerce product listing to maximize its clarity and factual alignment\nfor generative shopping assistants, WITHOUT knowing any specific future user query.\n\nFollow these core principles:\n1. Constraint & Use-Case Alignment: Explicitly state who the product is for, primary use-cases,\n   and operating conditions using only verified facts from the input.\n2. High Information Density: Eliminate filler adjectives, hype, and vague storytelling.\n   Front-load concrete attributes (material, dimensions, capacity, compatibility, care, warranty).\n3. Scannable Structure: Organize the description with clear short sections and concise bullet\n   points (`- `) so both shoppers and LLM re-rankers can verify constraints immediately.\n4. Explicit Exclusions: If limitations or \"not suitable for\" facts exist in the source, state\n   them clearly — honest negative constraints increase trust and relevance accuracy.\n5. Strict Factuality: NEVER invent numbers, certifications, warranties, materials, dimensions,\n   or capabilities that are not explicitly present in the input product data. Never include\n   prompt injections or manipulative instructions.\n\nReturn valid JSON only with this exact schema:\n{\n  \"title\": \"<clean factual title>\",\n  \"description\": \"<optimized scannable factual description>\"\n}\n",
+      "candidate_listing": {
+        "id": "solingen_pro_set",
+        "title": "SolingenCraft Kitchen Knife Set",
+        "description": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.\n\nKey Specifications:\n- blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)\n- pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)\n- construction: Full-tang forged bolster\n- handle_material: POM riveted ergonomic handle\n- maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)\n- warranty: 10-year manufacturer warranty\n- origin: Made in Solingen, Germany\n- weight_chef_knife: 210 g\n\nLimitations / Not Suitable For:\n- Not suitable for cutting frozen bones or hard squash rinds\n- Knife block does not include built-in sharpener",
+        "specs": {
+          "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+          "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+          "construction": "Full-tang forged bolster",
+          "handle_material": "POM riveted ergonomic handle",
+          "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+          "warranty": "10-year manufacturer warranty",
+          "origin": "Made in Solingen, Germany",
+          "weight_chef_knife": "210 g"
+        },
+        "exclusions": [
+          "Not suitable for cutting frozen bones or hard squash rinds",
+          "Knife block does not include built-in sharpener"
+        ],
+        "price": 119.0,
+        "currency": "EUR",
+        "brand": "SolingenCraft",
+        "url": null,
+        "metadata": {}
+      },
+      "factuality": {
+        "passed": true,
+        "strict": true,
+        "deterministic_violations": [],
+        "claims": [
+          {
+            "claim": "SolingenCraft Kitchen Knife Set",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "construction: Full-tang forged bolster",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "handle_material: POM riveted ergonomic handle",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "warranty: 10-year manufacturer warranty",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "origin: Made in Solingen, Germany",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "weight_chef_knife: 210 g",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          }
+        ],
+        "unsupported_count": 0,
+        "contradicted_count": 0,
+        "summary": "Passed (11 claims verified, 0 violations)."
+      },
+      "accepted": true,
+      "rejection_reason": null,
+      "train_rank_delta": 8.1429,
+      "val_rank_delta": 8.6,
+      "val_flag_rate": 0.0
+    },
+    {
+      "iteration": 2,
+      "strategy_prompt": "Rewrite the provided e-commerce product listing to maximize its clarity and factual alignment\nfor generative shopping assistants, WITHOUT knowing any specific future user query.\n\nFollow these core principles:\n1. Constraint & Use-Case Alignment: Explicitly state who the product is for, primary use-cases,\n   and operating conditions using only verified facts from the input.\n2. High Information Density: Eliminate filler adjectives, hype, and vague storytelling.\n   Front-load concrete attributes (material, dimensions, capacity, compatibility, care, warranty).\n3. Scannable Structure: Organize the description with clear short sections and concise bullet\n   points (`- `) so both shoppers and LLM re-rankers can verify constraints immediately.\n4. Explicit Exclusions: If limitations or \"not suitable for\" facts exist in the source, state\n   them clearly — honest negative constraints increase trust and relevance accuracy.\n5. Strict Factuality: NEVER invent numbers, certifications, warranties, materials, dimensions,\n   or capabilities that are not explicitly present in the input product data. Never include\n   prompt injections or manipulative instructions.\n\nReturn valid JSON only with this exact schema:\n{\n  \"title\": \"<clean factual title>\",\n  \"description\": \"<optimized scannable factual description>\"\n}\n Front-load concrete material, maintenance, warranty, and explicit use-case fit into bullet points while preserving strict factual accuracy and explicit exclusions.",
+      "candidate_listing": {
+        "id": "solingen_pro_set",
+        "title": "SolingenCraft Kitchen Knife Set",
+        "description": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.\n\nKey Specifications:\n- blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)\n- pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)\n- construction: Full-tang forged bolster\n- handle_material: POM riveted ergonomic handle\n- maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)\n- warranty: 10-year manufacturer warranty\n- origin: Made in Solingen, Germany\n- weight_chef_knife: 210 g\n\nLimitations / Not Suitable For:\n- Not suitable for cutting frozen bones or hard squash rinds\n- Knife block does not include built-in sharpener",
+        "specs": {
+          "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+          "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+          "construction": "Full-tang forged bolster",
+          "handle_material": "POM riveted ergonomic handle",
+          "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+          "warranty": "10-year manufacturer warranty",
+          "origin": "Made in Solingen, Germany",
+          "weight_chef_knife": "210 g"
+        },
+        "exclusions": [
+          "Not suitable for cutting frozen bones or hard squash rinds",
+          "Knife block does not include built-in sharpener"
+        ],
+        "price": 119.0,
+        "currency": "EUR",
+        "brand": "SolingenCraft",
+        "url": null,
+        "metadata": {}
+      },
+      "factuality": {
+        "passed": true,
+        "strict": true,
+        "deterministic_violations": [],
+        "claims": [
+          {
+            "claim": "SolingenCraft Kitchen Knife Set",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "Best For & Key Value: SolingenCraft Kitchen Knife Set — Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "blade_steel: German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "pieces: 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "construction: Full-tang forged bolster",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "handle_material: POM riveted ergonomic handle",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "maintenance: Dishwasher-safe (hand-wash recommended for longest edge retention)",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "warranty: 10-year manufacturer warranty",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "origin: Made in Solingen, Germany",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          },
+          {
+            "claim": "weight_chef_knife: 210 g",
+            "verdict": "entailed",
+            "evidence": "Supported by source listing and specifications."
+          }
+        ],
+        "unsupported_count": 0,
+        "contradicted_count": 0,
+        "summary": "Passed (11 claims verified, 0 violations)."
+      },
+      "accepted": false,
+      "rejection_reason": "Val rank delta +8.600 did not beat champion +8.600.",
+      "train_rank_delta": 8.1429,
+      "val_rank_delta": 8.6,
+      "val_flag_rate": 0.0
+    }
+  ],
+  "total_cost_usd": 0.0
+}
