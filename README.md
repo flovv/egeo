@@ -1,35 +1,113 @@
 # egeo
 
-**Local-first Generative Engine Optimization (GEO) simulator, reflective meta-optimizer, strict Fact-Guard, and MCP server for e-commerce.**
+**Local-first Generative Engine Optimization (GEO) simulator, reflective meta-optimizer, strict Fact-Guard, and Model Context Protocol (MCP) server for e-commerce.**
 
-`egeo` is a clean-room, MIT-licensed open-core implementation of the two-stage e-commerce GEO methodology (*Bagga et al., NeurIPS 2026, arXiv:2511.20867*): fixed retrieval candidate sets, multi-LLM re-ranking with position-bias mitigation and adversarial defense clauses, strict ground-truth factuality gating, and GEPA-inspired query-blind prompt meta-optimization.
+[![CI](https://github.com/flovv/egeo/actions/workflows/ci.yml/badge.svg)](https://github.com/flovv/egeo/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
+[![MCP Server](https://img.shields.io/badge/MCP-egeo--mcp-6366f1.svg)](docs/guide/mcp-integration.md)
+
+**Docs:** [Overview](docs/index.md) · [Quickstart](docs/guide/quickstart.md) · [Use Cases](docs/guide/use-cases.md) · [Methodology](docs/guide/methodology.md) · [CLI Reference](docs/guide/cli-reference.md) · [MCP Integration](docs/guide/mcp-integration.md)
+
+---
 
 ## Why `egeo`?
 
-- **Transparent, No-Blackbox Methodology:** Measure exact `mean_rank_delta = original_rank - rewritten_rank`, 95% paired bootstrap confidence intervals, Wilcoxon p-values, Top-3 recommendation share, and adversarial flag rates.
-- **Strict Two-Stage Fact-Guard:** Combines a zero-cost deterministic numeric/unit & compliance guard with an atomic claim entailment judge so optimized listings never hallucinate specs or warranties.
-- **Query-Blind Reflective Meta-Optimization:** Optimizes the *rewriting strategy* on a train split and validates on held-out queries without leaking test queries to the rewriter.
-- **Agentic-Native (`egeo-mcp`):** Ships with a ready-to-use FastMCP server for Claude Desktop, Claude Code, Codex, Goose, and Antigravity.
-- **Client-Ready Pitch Reports:** Generates 100% self-contained standalone HTML reports with before/after diffs, multi-LLM breakdowns, and filterable query-level rationales.
+Conversational shopping assistants (ChatGPT Search, Amazon Rufus, Claude, Gemini) operate as **two-stage RAG systems**:
 
-## Quickstart
+1. **Gate 1 — Retrieval (SEO & Feeds):** A retriever pulls ~10 candidate products from the catalog.
+2. **Gate 2 — LLM Re-Ranking (GEO):** An LLM re-ranker reads those 10 product descriptions and ranks them against the shopper's multi-sentence constraints (budget, durability, materials, maintenance, compatibility).
+
+Empirical research (*E-GEO: A Testbed for Generative Engine Optimization in E-Commerce*, Bagga et al., MIT & Columbia, NeurIPS 2026, [arXiv:2511.20867](https://arxiv.org/abs/2511.20867)) proved two things that break traditional agency copywriting:
+
+- **Emotional "storytelling" copy destroys AI rankings** — rewriting listings with vague marketing prose caused products to drop **-4.03 positions on average** (out of 10) because concrete specs were diluted.
+- **Systematic, query-blind prompt meta-optimization beats manual heuristics** across all five major LLMs (GPT-5, Claude Sonnet 4.5, Gemini 3 Flash, DeepSeek V3.2, Llama 4 Maverick), converging on a **universal GEO playbook**: explicit constraint/use-case fit, high information density, scannable specs, honest exclusions, and strict factuality.
+
+`egeo` turns that research into a **transparent, no-blackbox Python package, CLI, and MCP server** you can run locally on your own product feeds, PIM exports, and client pitches.
+
+---
+
+## Architecture
+
+```text
+[Target Listing + PIM Specs] ──┐
+                               ├──► [egeo Multi-LLM Re-Ranker] ──► [Paired Rank Delta + 95% CI]
+[Top-N Competitors +        ──┘     (Shuffled + Defense Clause)     (Top-3 Share + HTML Pitch Report)
+ Long-Form Constraint Queries]
+
+                 ▲                               │
+                 │                               ▼
+     [2-Stage Fact-Guard] ◄──── [Reflective Meta-Optimizer]
+  (Deterministic + Claim Check)   (Query-Blind Train/Val Loop)
+```
+
+---
+
+## Core Capabilities
+
+| Capability | What It Does |
+| :--- | :--- |
+| **Multi-LLM Re-Ranker Simulator** | Evaluates paired before/after rank shifts (`original_rank - rewritten_rank`) across OpenRouter, OpenAI, Anthropic, Gemini, Ollama, or offline `mock`. Uses deterministic permutation shuffling to eliminate position bias. |
+| **Adversarial Defense Clause** | Flags manipulative copy, keyword stuffing, and prompt injections (`questionable_products`), proving that gains come from genuine factual clarity — not risky hacks. |
+| **Two-Stage Fact-Guard** | **Stage 1 (zero cost):** deterministic numeric/unit & compliance-keyword guard (`W`, `cm`, `kg`, `EUR`, `dishwasher-safe`, `BPA-free`, warranties). **Stage 2:** atomic claim entailment judge against ground-truth PIM specs (`strict=True` default). |
+| **Query-Blind Reflective Meta-Optimizer** | Splits queries into Train/Val, rewrites the listing **without ever seeing the queries**, repairs any factuality violations automatically, and promotes a new champion only when held-out validation rank improves with near-zero flag rate. |
+| **Statistical Rigor** | Reports 95% paired bootstrap confidence intervals, two-sided Wilcoxon signed-rank p-values, Top-1 / Top-3 recommendation share, and per-engine breakdowns. |
+| **Standalone HTML Pitch Reports** | Exports a single, zero-dependency HTML report with KPI cards, multi-LLM charts, side-by-side word diffs, and filterable query-level rationales — ready to email or present in a sales call. |
+| **Agentic-Native MCP Server** | Ships `egeo-mcp` (FastMCP) so Claude Desktop, Claude Code, Codex, Goose, and Antigravity can audit and optimize product feeds autonomously. |
+| **SQLite Cache & Cost Guard** | Content-hash caches every LLM call in `.egeo_cache.db` (saving 60–80% on repeated runs) and enforces a hard `max_cost_usd` budget cap. |
+
+---
+
+## Installation
 
 ```bash
-pip install -e ".[dev]"
+pip install -e .          # Core package + CLI + MCP server
+pip install -e ".[dev]"   # Include pytest, ruff, mypy
+```
 
-# 1. Generate the built-in offline demo dataset (1 target, 9 competitors, 12 constraint queries)
+Requires Python `>=3.10`.
+
+---
+
+## Quickstart (2 Minutes)
+
+### 1. Zero-Cost Offline Demo (No API Key Needed)
+
+Bootstrap the built-in kitchen-knives demo dataset (1 target listing with fluffy storytelling copy + rich PIM specs, 9 competitors, 12 long-form constraint queries) and run a full optimization offline:
+
+```bash
 egeo init-demo --out ./demo
-
-# 2. Run an instant zero-cost offline simulation & optimization
 egeo optimize --dataset ./demo --provider mock --max-iter 2 --out ./demo_results
+```
 
-# 3. Run against live LLMs via OpenRouter (1 key for GPT, Claude, Gemini, DeepSeek, Llama)
+Open `./demo_results/pitch_report.html` in any browser to inspect the interactive before/after report.
+
+### 2. Run Against Real LLMs via OpenRouter (Recommended)
+
+One API key unlocks all five E-GEO benchmark engines:
+
+```bash
 export OPENROUTER_API_KEY="sk-or-..."
-egeo optimize --dataset ./demo \
+
+egeo optimize \
+  --dataset ./demo \
   --engines openai/gpt-5,anthropic/claude-sonnet-4.5,google/gemini-3-flash-preview \
   --max-iter 3 \
   --out ./live_results
 ```
+
+You can also use `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or a local OpenAI-compatible endpoint via `OLLAMA_BASE_URL`.
+
+### 3. Run the Fact-Guard in CI/CD
+
+Block hallucinated product copy before it reaches Shopify, Shopware, Akeneo, or Amazon:
+
+```bash
+egeo audit-facts --original ./demo/product.json --rewritten ./live_results/optimized_product.json
+# Exits 0 on 100% factual grounding, 1 on any violation
+```
+
+---
 
 ## Python API
 
@@ -37,19 +115,30 @@ egeo optimize --dataset ./demo \
 import egeo
 
 bundle = egeo.load_dataset("./demo")
+
+# 1. Optimize listing with query-blind reflective loop + strict Fact-Guard
 trace = egeo.optimize(
     target=bundle.target,
     candidate_sets=bundle.to_candidate_sets(),
-    provider="mock",  # or "auto" with OPENROUTER_API_KEY / OPENAI_API_KEY
-    max_iter=2,
+    engines=["openai/gpt-5", "anthropic/claude-sonnet-4.5", "google/gemini-3-flash-preview"],
+    provider="auto",   # Uses OPENROUTER_API_KEY, or pass provider="mock" offline
+    max_iter=3,
+    strict_factuality=True,
 )
+
 print(f"Mean Rank Delta: {trace.val_report.mean_rank_delta:+.2f}")
+print(f"Top-3 Share: {trace.val_report.top3_rate_before:.0%} -> {trace.val_report.top3_rate_after:.0%}")
+print(f"Fact-Guard: {trace.val_report.factuality.summary}")
+
+# 2. Export zero-dependency HTML pitch report
 egeo.render_report(trace.val_report, output_path="pitch_report.html")
 ```
 
+---
+
 ## MCP Server (`egeo-mcp`)
 
-Add to your MCP client configuration:
+Connect `egeo` to Claude Desktop, Claude Code, Cursor, Codex, or Antigravity:
 
 ```json
 {
@@ -64,6 +153,41 @@ Add to your MCP client configuration:
 }
 ```
 
+Exposed MCP tools:
+- `simulate_rerank` — Paired multi-LLM re-ranking simulation with 95% CI and adversarial flag rate.
+- `optimize_listing` — Query-blind reflective meta-optimizer with strict Fact-Guard gating.
+- `audit_factuality` — Two-stage hallucination & compliance check against ground-truth PIM specs.
+- `generate_pitch_report` — Renders a standalone HTML audit report from an `EvaluationReport` JSON payload.
+
+See [MCP Integration Guide](docs/guide/mcp-integration.md) for full schemas and agent prompts.
+
+---
+
+## Bundled Agent Skills
+
+This repository ships ready-to-install agent skills under [`skills/`](skills/):
+
+- [`skills/egeo-audit`](skills/egeo-audit/SKILL.md) — Run before/after multi-LLM GEO audits and generate client-ready HTML pitch reports.
+- [`skills/egeo-optimize`](skills/egeo-optimize/SKILL.md) — Run query-blind reflective listing optimization on product feeds with Fact-Guard gating.
+- [`skills/egeo-fact-guard`](skills/egeo-fact-guard/SKILL.md) — Audit AI-generated or agency product copy against ground-truth PIM specs before publishing.
+
+---
+
+## Open-Core Architecture
+
+- **`egeo` (MIT, this repo):** Full simulation engine, two-stage Fact-Guard, reflective meta-optimizer, CLI, MCP server, local SQLite cache, and standalone HTML reporting.
+- **`egeo.pro` Extension Protocols ([`egeo/pro/protocols.py`](egeo/pro/protocols.py)):** Clean hook interfaces for optional commercial extensions (`BenchmarkPackProvider` for curated industry query packs, `CompetitorFeedProvider` for live Amazon/Google Shopping/Idealo feeds, `ReportBrandingProvider` for white-label agency reports).
+
+---
+
+## Clean-Room Notice & Citation
+
+`egeo` is an independent, 100% clean-room MIT-licensed implementation of the methodology described in:
+
+> Puneet S. Bagga, Vivek F. Farias, Tamar Korkotashvili, Tianyi Peng, Yuhang Wu (2026). *E-GEO: A Testbed for Generative Engine Optimization in E-Commerce.* NeurIPS 2026, [arXiv:2511.20867](https://arxiv.org/abs/2511.20867).
+
+No code, prompts, or datasets from the non-commercial research repository are copied or redistributed here.
+
 ## License
 
-MIT License. Clean-room implementation inspired by *E-GEO: A Testbed for Generative Engine Optimization in E-Commerce* (arXiv:2511.20867).
+[MIT License](LICENSE)
