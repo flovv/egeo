@@ -1,5 +1,11 @@
-"""Input/output loaders and standalone HTML reporting."""
+"""Input/output loaders, feed importers, and standalone HTML reporting."""
 
+from egeo.io.importers import (
+    import_catalog_feed,
+    import_merchant_tsv,
+    import_merchant_xml,
+    import_shopify_json,
+)
 from egeo.io.loaders import (
     build_demo_dataset,
     export_demo_dataset,
@@ -14,6 +20,10 @@ from egeo.io.report import render_html_report
 __all__ = [
     "build_demo_dataset",
     "export_demo_dataset",
+    "import_catalog_feed",
+    "import_merchant_tsv",
+    "import_merchant_xml",
+    "import_shopify_json",
     "load_dataset",
     "load_product",
     "load_products",

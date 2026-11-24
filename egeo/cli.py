@@ -226,5 +226,22 @@ def generate_queries_cmd(
     console.print(f"[green]Generated {len(queries)} constraint queries ->[/green] {out.resolve()}")
 
 
+@app.command("import-feed")
+def import_feed_cmd(
+    source: Path = typer.Option(..., "--source", "-s", help="Shopify JSON or Google Merchant XML/TSV feed."),
+    fmt: str = typer.Option("auto", "--format", "-f", help="auto|shopify|merchant-xml|merchant-tsv"),
+    currency: str = typer.Option("EUR", "--currency", help="Fallback ISO currency code."),
+    limit: int | None = typer.Option(None, "--limit", min=1, help="Optional maximum products to import."),
+    out: Path = typer.Option(Path("./imported_products.json"), "--out", "-o", help="Output JSON path."),
+) -> None:
+    """Import Shopify JSON or Google Merchant Center (XML/TSV) feeds into egeo ProductListing JSON."""
+    from egeo.io.importers import import_catalog_feed
+
+    listings = import_catalog_feed(source, fmt=fmt, default_currency=currency, limit=limit)
+    payload = listings[0].model_dump(mode="json") if len(listings) == 1 else [p.model_dump(mode="json") for p in listings]
+    save_json(payload, out)
+    console.print(f"[green]Imported {len(listings)} product(s) from {source.name} ->[/green] {out.resolve()}")
+
+
 if __name__ == "__main__":
     app()

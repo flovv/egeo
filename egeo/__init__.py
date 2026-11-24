@@ -36,11 +36,15 @@ from egeo.integrations import (
 from egeo.io import (
     build_demo_dataset,
     export_demo_dataset,
+    import_catalog_feed,
+    import_merchant_tsv,
+    import_merchant_xml,
+    import_shopify_json,
     load_dataset,
     render_html_report,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 DEFAULT_ENGINES: list[str] = [
     "openai/gpt-5",
@@ -242,6 +246,10 @@ __all__ = [
     "evaluate_async",
     "export_demo_dataset",
     "generate_queries",
+    "import_catalog_feed",
+    "import_merchant_tsv",
+    "import_merchant_xml",
+    "import_shopify_json",
     "load_dataset",
     "optimize",
     "optimize_async",

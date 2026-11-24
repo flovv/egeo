@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import re
@@ -11,6 +12,8 @@ from typing import Any, Protocol, runtime_checkable
 import httpx
 
 from egeo.integrations.cache import CostTracker, ResponseCache
+
+_RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
 
 # Approximate USD per 1M tokens (input, output) for cost estimation when provider omits cost.
 _MODEL_PRICING_PER_M: dict[str, tuple[float, float]] = {
@@ -113,13 +116,55 @@ class HttpLLMClient:
         cache_path: str | None = ".egeo_cache.db",
         max_cost_usd: float | None = 5.0,
         timeout_seconds: float = 90.0,
+        max_retries: int = 3,
+        base_backoff_seconds: float = 0.5,
+        transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self.provider = provider
         self.api_key = api_key
         self.base_url = base_url
+        self.max_retries = max(0, max_retries)
+        self.base_backoff_seconds = max(0.0, base_backoff_seconds)
         self.cache = ResponseCache(cache_path)
         self.cost_tracker = CostTracker(max_cost_usd=max_cost_usd)
-        self._client = httpx.AsyncClient(timeout=timeout_seconds)
+        self._client = httpx.AsyncClient(timeout=timeout_seconds, transport=transport)
+
+    async def _post_with_retry(
+        self,
+        url: str,
+        *,
+        headers: dict[str, str],
+        payload: dict[str, Any],
+    ) -> httpx.Response:
+        """POST with exponential backoff on transient 429/5xx and network errors."""
+        last_exc: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                resp = await self._client.post(url, headers=headers, json=payload)
+                if resp.status_code in _RETRYABLE_STATUS_CODES and attempt < self.max_retries:
+                    retry_after = resp.headers.get("retry-after")
+                    if retry_after is not None:
+                        try:
+                            delay = min(30.0, float(retry_after))
+                        except ValueError:
+                            delay = self.base_backoff_seconds * (2**attempt)
+                    else:
+                        delay = self.base_backoff_seconds * (2**attempt)
+                    if delay > 0:
+                        await asyncio.sleep(delay)
+                    continue
+                resp.raise_for_status()
+                return resp
+            except (httpx.TimeoutException, httpx.ConnectError) as exc:
+                last_exc = exc
+                if attempt >= self.max_retries:
+                    raise
+                delay = self.base_backoff_seconds * (2**attempt)
+                if delay > 0:
+                    await asyncio.sleep(delay)
+        if last_exc is not None:
+            raise last_exc
+        raise RuntimeError(f"HTTP request to {url} failed after {self.max_retries + 1} attempts.")
 
     def _resolve_endpoint(self, model: str) -> tuple[str, str, dict[str, str], str]:
         """Return `(backend_kind, url, headers, normalized_model)`."""
@@ -225,8 +270,7 @@ class HttpLLMClient:
                 "system": system_prompt,
                 "messages": [{"role": "user", "content": user_prompt}],
             }
-            resp = await self._client.post(url, headers=headers, json=payload)
-            resp.raise_for_status()
+            resp = await self._post_with_retry(url, headers=headers, payload=payload)
             data = resp.json()
             blocks = data.get("content", [])
             content = "".join(b.get("text", "") for b in blocks if b.get("type") == "text")
@@ -244,8 +288,7 @@ class HttpLLMClient:
             }
             if json_mode:
                 payload["response_format"] = {"type": "json_object"}
-            resp = await self._client.post(url, headers=headers, json=payload)
-            resp.raise_for_status()
+            resp = await self._post_with_retry(url, headers=headers, payload=payload)
             data = resp.json()
             content = data["choices"][0]["message"]["content"]
             usage = data.get("usage", {})

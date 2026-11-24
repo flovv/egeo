@@ -111,6 +111,18 @@ egeo generate-queries \
 
 ---
 
+### `egeo import-feed`
+
+Convert a **Shopify JSON** (`/products.json` or Admin API export) or **Google Merchant Center feed** (RSS/Atom `.xml` or `.tsv`) directly into `egeo`-ready `ProductListing` JSON.
+
+```bash
+egeo import-feed --source ./shopify_products.json --out ./competitors.json
+egeo import-feed --source ./merchant_feed.xml --limit 10 --out ./competitors.json
+egeo import-feed --source ./merchant_feed.tsv --format merchant-tsv --out ./competitors.json
+```
+
+---
+
 ## Input File Formats
 
 `egeo` loads datasets from either a single JSON file (`DatasetBundle`) or a directory containing:

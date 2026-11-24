@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "egeo"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first Generative Engine Optimization (GEO) simulator, meta-optimizer, fact-guard, and MCP server for e-commerce."
 readme = "README.md"
 license = { text = "MIT" }

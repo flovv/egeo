@@ -54,7 +54,8 @@ Empirical research (*E-GEO: A Testbed for Generative Engine Optimization in E-Co
 | **Statistical Rigor** | Reports 95% paired bootstrap confidence intervals, two-sided Wilcoxon signed-rank p-values, Top-1 / Top-3 recommendation share, and per-engine breakdowns. |
 | **Standalone HTML Pitch Reports** | Exports a single, zero-dependency HTML report with KPI cards, multi-LLM charts, side-by-side word diffs, and filterable query-level rationales — ready to email or present in a sales call. |
 | **Agentic-Native MCP Server** | Ships `egeo-mcp` (FastMCP) so Claude Desktop, Claude Code, Codex, Goose, and Antigravity can audit and optimize product feeds autonomously. |
-| **SQLite Cache & Cost Guard** | Content-hash caches every LLM call in `.egeo_cache.db` (saving 60–80% on repeated runs) and enforces a hard `max_cost_usd` budget cap. |
+| **Catalog Feed Importers** | Converts **Shopify JSON** (`/products.json`) and **Google Merchant Center feeds** (RSS/Atom XML & TSV) directly into `egeo`-ready `ProductListing` JSON via `egeo import-feed`. |
+| **Resilient HTTP, Cache & Cost Guard** | Exponential backoff retries on `429`/`5xx`, SQLite content-hash caching (`.egeo_cache.db`, saving 60–80% on repeated runs), and a hard `max_cost_usd` budget cap. |
 
 ---
 
