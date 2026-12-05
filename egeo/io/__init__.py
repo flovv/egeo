@@ -8,6 +8,7 @@ from egeo.io.importers import (
 )
 from egeo.io.loaders import (
     build_demo_dataset,
+    build_demo_pretest_inputs,
     export_demo_dataset,
     load_dataset,
     load_product,
@@ -15,10 +16,11 @@ from egeo.io.loaders import (
     load_queries,
     save_json,
 )
-from egeo.io.report import render_html_report
+from egeo.io.report import render_html_report, render_pretest_html_report
 
 __all__ = [
     "build_demo_dataset",
+    "build_demo_pretest_inputs",
     "export_demo_dataset",
     "import_catalog_feed",
     "import_merchant_tsv",
@@ -29,5 +31,6 @@ __all__ = [
     "load_products",
     "load_queries",
     "render_html_report",
+    "render_pretest_html_report",
     "save_json",
 ]

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>egeo — Persona &times; Spec Pre-Test Matrix</title>
+<style>
+  :root {
+    --accent: #2563eb;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px;
+  }
+  .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 4px 0 0; font-size: 26px; font-weight: 700; }
+  h2 { font-size: 18px; margin: 0 0 14px; }
+  h3 { font-size: 16px; margin: 6px 0 8px; }
+  .meta { font-size: 13px; color: var(--muted); text-align: right; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 28px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .kpi-label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
+  .kpi-sub { font-size: 13px; color: var(--muted); }
+  section { margin-bottom: 28px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 14px; }
+  th { text-align: left; padding: 10px 12px; font-size: 13px; color: var(--text); background: #f1f5f9; border-radius: 8px; vertical-align: top; }
+  .th-sub { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+  td { padding: 12px; border-radius: 8px; vertical-align: top; }
+  .p-name { font-weight: 700; font-size: 14px; }
+  .p-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; max-width: 280px; }
+  .p-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .heat-cell { text-align: center; min-width: 145px; }
+  .heat-good { background: #dcfce7; color: #14532d; }
+  .heat-mid { background: #fef9c3; color: #713f12; }
+  .heat-bad { background: #fee2e2; color: #7f1d1d; }
+  .cell-rank { font-size: 20px; font-weight: 800; }
+  .cell-delta { font-size: 12px; font-weight: 600; opacity: 0.85; }
+  .cell-top3 { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+  .star { color: #d97706; font-size: 16px; }
+  .badge-win { display: inline-block; background: #15803d; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 999px; margin-left: 6px; }
+  .badge-base { display: inline-block; background: #64748b; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 999px; margin-left: 6px; }
+  .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .spec-card .desc { font-size: 13px; color: var(--muted); white-space: pre-wrap; }
+  .sub-hdr { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+  .spec-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  footer { margin-top: 40px; text-align: center; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">egeo &middot; Concept &amp; Spec Pre-Testing Matrix</div>
+      <h1>Persona &times; Product-Spec Heatmap</h1>
+    </div>
+    <div class="meta">
+      <div>3 Personas &times; 3 Spec Variants &middot; 9 Market Competitors</div>
+      <div>3 Engine(s) &middot; 1 Permutations &middot; 2026-12-05 08:23 UTC</div>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">Overall Winning Concept</div>
+      <div class="kpi-val" style="color:#15803d;">Value Spec (€89, 5yr, Dishwasher-Safe)</div>
+      <div class="kpi-sub">Mean Rank #1.00 (+3.58 vs baseline)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Winner Top-3 Share</div>
+      <div class="kpi-val">100%</div>
+      <div class="kpi-sub">Across all personas &amp; engines</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Matrix Coverage</div>
+      <div class="kpi-val">3 &times; 3</div>
+      <div class="kpi-sub">9 Persona-Variant cells evaluated</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Est. Run Cost</div>
+      <div class="kpi-val">$0.0000</div>
+      <div class="kpi-sub">Engines: openai/gpt-5, anthropic/claude-sonnet-4.5, google/gemini-3-flash-preview</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Persona &times; Spec-Variant Ranking Heatmap <span style="font-size:13px;font-weight:400;color:var(--muted);">(lower rank = better; &#9733; = best concept per persona)</span></h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Consumer Persona</th>
+            <th><div>Baseline Concept (€119, Standard Spec) <span class="badge-base">BASELINE</span></div><div class='th-sub'>119 EUR &middot; Avg #4.58</div></th><th><div>Value Spec (€89, 5yr, Dishwasher-Safe) <span class="badge-win">OVERALL WINNER</span></div><div class='th-sub'>89 EUR &middot; Avg #1.00</div></th><th><div>Pro BIFL Spec (€119, 10yr, Forged Full-Tang)</div><div class='th-sub'>119 EUR &middot; Avg #1.00</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><div class='p-name'>Budget Family</div><div class='p-desc'>Busy parents under 130 EUR who prioritize dishwasher-safe cleanup, riveted handles, and durability.</div><div class='p-meta'>4 queries</div></td><td class='heat-cell heat-mid'><div class='cell-rank'>#4.50</div><div class='cell-delta'>baseline</div><div class='cell-top3'>Top-3: 25%</div></td><td class='heat-cell heat-good'><div class='cell-rank'>#1.00 <span class='star' title='Best variant for this persona'>&#9733;</span></div><div class='cell-delta'>+3.50 vs base</div><div class='cell-top3'>Top-3: 100%</div></td><td class='heat-cell heat-good'><div class='cell-rank'>#1.00</div><div class='cell-delta'>+3.50 vs base</div><div class='cell-top3'>Top-3: 100%</div></td></tr><tr><td><div class='p-name'>Buy-It-For-Life Cook</div><div class='p-desc'>Long-term home cooks wanting forged German Solingen X50CrMoV15 steel, 56 HRC, full tang, and 10-year warranty.</div><div class='p-meta'>4 queries</div></td><td class='heat-cell heat-mid'><div class='cell-rank'>#5.00</div><div class='cell-delta'>baseline</div><div class='cell-top3'>Top-3: 25%</div></td><td class='heat-cell heat-good'><div class='cell-rank'>#1.00 <span class='star' title='Best variant for this persona'>&#9733;</span></div><div class='cell-delta'>+4.00 vs base</div><div class='cell-top3'>Top-3: 100%</div></td><td class='heat-cell heat-good'><div class='cell-rank'>#1.00</div><div class='cell-delta'>+4.00 vs base</div><div class='cell-top3'>Top-3: 100%</div></td></tr><tr><td><div class='p-name'>Compact Essentialist / Gift</div><div class='p-desc'>Buyers wanting a tight 5-piece essential wood-block set with honest care instructions and zero bloat.</div><div class='p-meta'>4 queries</div></td><td class='heat-cell heat-mid'><div class='cell-rank'>#4.25</div><div class='cell-delta'>baseline</div><div class='cell-top3'>Top-3: 0%</div></td><td class='heat-cell heat-good'><div class='cell-rank'>#1.00 <span class='star' title='Best variant for this persona'>&#9733;</span></div><div class='cell-delta'>+3.25 vs base</div><div class='cell-top3'>Top-3: 100%</div></td><td class='heat-cell heat-good'><div class='cell-rank'>#1.00</div><div class='cell-delta'>+3.25 vs base</div><div class='cell-top3'>Top-3: 100%</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tested Product Spec Variants</h2>
+    <div class="spec-grid">
+      
+            <div class="card spec-card">
+              <div class="kpi-label">v_baseline_story &middot; 119.00 EUR</div>
+              <h3>Baseline Concept (€119, Standard Spec)</h3>
+              <p class="desc">Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.</p>
+              <div class="sub-hdr">Key Specs</div>
+              <ul><li><strong>warranty:</strong> 2-year standard warranty</li><li><strong>pieces:</strong> 5 pieces</li></ul>
+              
+            </div>
+            
+            <div class="card spec-card">
+              <div class="kpi-label">v_budget_89 &middot; 89.00 EUR</div>
+              <h3>Value Spec (€89, 5yr, Dishwasher-Safe)</h3>
+              <p class="desc">Best for budget-conscious families seeking easy daily cleanup under 90 EUR.
+- Stamped German stainless steel (55 HRC), dishwasher-safe
+- 5-piece set with 20 cm chef knife, bread knife, utility, paring, wood block
+- Lightweight riveted POM handles, 5-year warranty.</p>
+              <div class="sub-hdr">Key Specs</div>
+              <ul><li><strong>blade_steel:</strong> German stainless steel (55 HRC, stamped)</li><li><strong>maintenance:</strong> Dishwasher-safe</li><li><strong>warranty:</strong> 5-year manufacturer warranty</li><li><strong>pieces:</strong> 5 pieces with wood block</li></ul>
+              <div class='sub-hdr'>Exclusions</div><ul><li>Not forged full-tang; not suitable for frozen bones</li></ul>
+            </div>
+            
+            <div class="card spec-card">
+              <div class="kpi-label">v_pro_bifl_119 &middot; 119.00 EUR</div>
+              <h3>Pro BIFL Spec (€119, 10yr, Forged Full-Tang)</h3>
+              <p class="desc">Best for buy-it-for-life home cooks and families wanting forged German steel and dishwasher-safe convenience under 125 EUR.
+- German X50CrMoV15 forged high-carbon stainless steel (56 HRC), Made in Solingen
+- Full-tang forged bolster with riveted ergonomic POM handles (no wood cracking)
+- 5-piece set: 20 cm chef knife (210 g), 20 cm bread, 16 cm utility, 10 cm paring, beechwood block
+- Dishwasher-safe, backed by a 10-year manufacturer warranty.</p>
+              <div class="sub-hdr">Key Specs</div>
+              <ul><li><strong>blade_steel:</strong> German X50CrMoV15 high-carbon stainless steel (56 HRC)</li><li><strong>pieces:</strong> 5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)</li><li><strong>construction:</strong> Full-tang forged bolster</li><li><strong>handle_material:</strong> POM riveted ergonomic handle</li><li><strong>maintenance:</strong> Dishwasher-safe (hand-wash recommended for longest edge retention)</li><li><strong>warranty:</strong> 10-year manufacturer warranty</li><li><strong>origin:</strong> Made in Solingen, Germany</li><li><strong>weight_chef_knife:</strong> 210 g</li></ul>
+              <div class='sub-hdr'>Exclusions</div><ul><li>Not suitable for cutting frozen bones or hard squash rinds</li><li>Knife block does not include built-in sharpener</li></ul>
+            </div>
+            
+    </div>
+  </section>
+
+  <footer>Generated by <strong>egeo</strong> — Persona &times; Product-Spec Pre-Test (MIT)</footer>
+</div>
+</body>
+</html>

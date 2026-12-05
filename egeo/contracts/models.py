@@ -138,3 +138,28 @@ class DatasetBundle(BaseModel):
             )
             for q in self.queries
         ]
+
+
+class ConsumerPersona(BaseModel):
+    """Target consumer segment for concept and product-spec pre-testing."""
+
+    id: str = Field(..., min_length=1, description="Unique persona identifier (e.g. 'budget_family').")
+    name: str = Field(..., min_length=1, description="Human-readable persona label.")
+    description: str = Field(
+        ...,
+        min_length=1,
+        description="Buyer priorities, budget bounds, use-cases, and pain points.",
+    )
+    queries: list[ConstraintQuery] = Field(
+        default_factory=list,
+        description="Optional pre-authored queries. If empty, egeo synthesizes queries automatically.",
+    )
+
+
+class SpecVariant(BaseModel):
+    """Candidate product concept / spec bundle evaluated in a pretest matrix."""
+
+    id: str = Field(..., min_length=1, description="Unique variant identifier (e.g. 'v_pro_119').")
+    name: str = Field(..., min_length=1, description="Human-readable variant label.")
+    listing: ProductListing
+

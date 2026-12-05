@@ -243,5 +243,70 @@ def import_feed_cmd(
     console.print(f"[green]Imported {len(listings)} product(s) from {source.name} ->[/green] {out.resolve()}")
 
 
+@app.command("pretest")
+def pretest_cmd(
+    variants_file: Path | None = typer.Option(None, "--variants", help="JSON file of SpecVariant list."),
+    personas_file: Path | None = typer.Option(None, "--personas", help="JSON file of ConsumerPersona list."),
+    competitors_file: Path | None = typer.Option(None, "--competitors", help="JSON/CSV/JSONL of competing listings."),
+    demo: bool = typer.Option(False, "--demo", help="Run the built-in 3-Variant x 3-Persona demo matrix."),
+    engines: str | None = typer.Option(None, "--engines", "-e", help="Comma-separated engine IDs."),
+    provider: str = typer.Option("auto", "--provider", "-p", help="auto|openrouter|openai|anthropic|gemini|ollama|mock"),
+    queries_per_persona: int = typer.Option(6, "--queries-per-persona", min=1, max=30),
+    permutations: int = typer.Option(1, "--permutations", min=1, max=5),
+    out: Path = typer.Option(Path("./egeo_pretest"), "--out", "-o", help="Output directory."),
+) -> None:
+    """Pre-test multiple product spec variants against multiple consumer personas (Persona x Spec Heatmap)."""
+    from egeo import build_demo_pretest_inputs, pretest_matrix, render_pretest_report
+    from egeo.contracts.models import ConsumerPersona, SpecVariant
+    from egeo.io.loaders import load_products
+
+    if demo:
+        variants, personas, competitors = build_demo_pretest_inputs()
+    else:
+        if not variants_file or not personas_file or not competitors_file:
+            console.print(
+                "[red]Provide --variants, --personas, and --competitors (or pass --demo).[/red]"
+            )
+            raise typer.Exit(code=2)
+        raw_v = json.loads(variants_file.read_text(encoding="utf-8"))
+        raw_p = json.loads(personas_file.read_text(encoding="utf-8"))
+        variants = [SpecVariant.model_validate(item) for item in raw_v]
+        personas = [ConsumerPersona.model_validate(item) for item in raw_p]
+        competitors = load_products(competitors_file)
+
+    report = pretest_matrix(
+        variants=variants,
+        personas=personas,
+        competitors=competitors,
+        engines=_parse_engines(engines),
+        queries_per_persona=queries_per_persona,
+        provider=provider,
+        permutations=permutations,
+    )
+
+    cell_map = {(c.persona_id, c.variant_id): c for c in report.cells}
+    tbl = Table(title="Persona x Product-Spec Ranking Matrix (lower rank = better)")
+    tbl.add_column("Persona", style="cyan")
+    for v in report.variants:
+        hdr = f"{v.name} *" if v.id == report.overall_winner_id else v.name
+        tbl.add_column(hdr, justify="right")
+    for p in report.personas:
+        row_cells = [p.name]
+        for v in report.variants:
+            c = cell_map[(p.id, v.id)]
+            star = " ★" if report.winner_by_persona.get(p.id) == v.id else ""
+            row_cells.append(f"#{c.mean_rank:.2f} (Top3 {c.top3_rate:.0%}){star}")
+        tbl.add_row(*row_cells)
+    console.print(tbl)
+
+    out.mkdir(parents=True, exist_ok=True)
+    save_json(report, out / "pretest_report.json")
+    render_pretest_report(report, output_path=out / "pretest_heatmap.html")
+    console.print(
+        f"[green]Overall Winner:[/green] [bold]{report.overall_winner_id}[/bold] -> "
+        f"{(out / 'pretest_heatmap.html').resolve()}"
+    )
+
+
 if __name__ == "__main__":
     app()

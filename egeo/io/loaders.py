@@ -7,7 +7,13 @@ import json
 from pathlib import Path
 from typing import Any
 
-from egeo.contracts.models import ConstraintQuery, DatasetBundle, ProductListing
+from egeo.contracts.models import (
+    ConstraintQuery,
+    ConsumerPersona,
+    DatasetBundle,
+    ProductListing,
+    SpecVariant,
+)
 
 
 def load_product(path: str | Path) -> ProductListing:
@@ -422,3 +428,90 @@ def export_demo_dataset(out_dir: str | Path) -> Path:
     save_json([c.model_dump(mode="json") for c in bundle.competitors], dest / "competitors.json")
     save_json([q.model_dump(mode="json") for q in bundle.queries], dest / "queries.json")
     return dest
+
+
+def build_demo_pretest_inputs() -> tuple[list[SpecVariant], list[ConsumerPersona], list[ProductListing]]:
+    """Return a ready-to-run 3-Variant x 3-Persona x 9-Competitor pre-testing scenario."""
+    bundle = build_demo_dataset()
+
+    variants = [
+        SpecVariant(
+            id="v_baseline_story",
+            name="Baseline Concept (€119, Standard Spec)",
+            listing=bundle.target.model_copy(
+                update={
+                    "specs": {"warranty": "2-year standard warranty", "pieces": "5 pieces"},
+                    "exclusions": [],
+                }
+            ),
+        ),
+        SpecVariant(
+            id="v_budget_89",
+            name="Value Spec (€89, 5yr, Dishwasher-Safe)",
+            listing=ProductListing(
+                id="solingen_value_89",
+                title="SolingenCraft Essential 5-Piece Dishwasher-Safe Knife Set",
+                brand="SolingenCraft",
+                price=89.0,
+                currency="EUR",
+                description=(
+                    "Best for budget-conscious families seeking easy daily cleanup under 90 EUR.\n"
+                    "- Stamped German stainless steel (55 HRC), dishwasher-safe\n"
+                    "- 5-piece set with 20 cm chef knife, bread knife, utility, paring, wood block\n"
+                    "- Lightweight riveted POM handles, 5-year warranty."
+                ),
+                specs={
+                    "blade_steel": "German stainless steel (55 HRC, stamped)",
+                    "maintenance": "Dishwasher-safe",
+                    "warranty": "5-year manufacturer warranty",
+                    "pieces": "5 pieces with wood block",
+                },
+                exclusions=["Not forged full-tang; not suitable for frozen bones"],
+            ),
+        ),
+        SpecVariant(
+            id="v_pro_bifl_119",
+            name="Pro BIFL Spec (€119, 10yr, Forged Full-Tang)",
+            listing=ProductListing(
+                id="solingen_pro_119",
+                title="SolingenCraft Pro Forged 5-Piece Solingen Knife Set",
+                brand="SolingenCraft",
+                price=119.0,
+                currency="EUR",
+                description=(
+                    "Best for buy-it-for-life home cooks and families wanting forged German steel "
+                    "and dishwasher-safe convenience under 125 EUR.\n"
+                    "- German X50CrMoV15 forged high-carbon stainless steel (56 HRC), Made in Solingen\n"
+                    "- Full-tang forged bolster with riveted ergonomic POM handles (no wood cracking)\n"
+                    "- 5-piece set: 20 cm chef knife (210 g), 20 cm bread, 16 cm utility, 10 cm paring, beechwood block\n"
+                    "- Dishwasher-safe, backed by a 10-year manufacturer warranty."
+                ),
+                specs=bundle.target.specs,
+                exclusions=bundle.target.exclusions,
+            ),
+        ),
+    ]
+
+    personas = [
+        ConsumerPersona(
+            id="budget_family",
+            name="Budget Family",
+            description="Busy parents under 130 EUR who prioritize dishwasher-safe cleanup, riveted handles, and durability.",
+            queries=bundle.queries[0:4],
+        ),
+        ConsumerPersona(
+            id="bifl_enthusiast",
+            name="Buy-It-For-Life Cook",
+            description="Long-term home cooks wanting forged German Solingen X50CrMoV15 steel, 56 HRC, full tang, and 10-year warranty.",
+            queries=bundle.queries[4:8],
+        ),
+        ConsumerPersona(
+            id="minimalist_gift",
+            name="Compact Essentialist / Gift",
+            description="Buyers wanting a tight 5-piece essential wood-block set with honest care instructions and zero bloat.",
+            queries=bundle.queries[8:12],
+        ),
+    ]
+
+    return variants, personas, bundle.competitors
+

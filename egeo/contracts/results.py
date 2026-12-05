@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from egeo.contracts.models import ProductListing
+from egeo.contracts.models import ConsumerPersona, ProductListing, SpecVariant
 
 
 class SingleRerankResult(BaseModel):
@@ -124,3 +124,34 @@ class OptimizationTrace(BaseModel):
     val_report: EvaluationReport
     iterations: list[OptimizationIteration]
     total_cost_usd: float = 0.0
+
+
+class PersonaVariantCell(BaseModel):
+    """Aggregated ranking metrics for one `(ConsumerPersona, SpecVariant)` pair."""
+
+    persona_id: str
+    variant_id: str
+    n_queries: int
+    mean_rank: float
+    rank_delta_vs_baseline: float
+    top1_rate: float
+    top3_rate: float
+    flag_rate: float
+
+
+class PretestMatrixReport(BaseModel):
+    """Cross-tabulated Persona x Spec-Variant concept pre-testing report."""
+
+    baseline_variant_id: str
+    variants: list[SpecVariant]
+    personas: list[ConsumerPersona]
+    engines: list[str]
+    n_competitors: int
+    n_permutations: int
+    cells: list[PersonaVariantCell]
+    overall_winner_id: str
+    winner_by_persona: dict[str, str]
+    variant_overall_mean_rank: dict[str, float]
+    variant_overall_top3_rate: dict[str, float]
+    total_cost_usd: float = 0.0
+

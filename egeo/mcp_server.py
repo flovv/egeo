@@ -169,6 +169,48 @@ def generate_pitch_report(
     }
 
 
+@mcp.tool()
+async def pretest_specs(
+    variants: list[dict[str, Any]],
+    personas: list[dict[str, Any]],
+    competitors: list[dict[str, Any]],
+    engines: list[str] | None = None,
+    queries_per_persona: int = 6,
+    provider: str = "auto",
+    permutations: int = 1,
+    output_html_path: str | None = None,
+) -> dict[str, Any]:
+    """Pre-test multiple product spec variants against multiple consumer personas.
+
+    Returns a Persona x Spec-Variant ranking matrix (`PretestMatrixReport`) and optionally
+    writes a standalone HTML heatmap report when `output_html_path` is provided.
+    """
+    from egeo.contracts.models import ConsumerPersona, SpecVariant
+    from egeo.core.pretest import pretest_matrix_async
+    from egeo.io.report import render_pretest_html_report
+
+    v_models = [SpecVariant.model_validate(v) for v in variants]
+    p_models = [ConsumerPersona.model_validate(p) for p in personas]
+    c_models = [ProductListing.model_validate(c) for c in competitors]
+
+    client = create_llm_client(provider=provider)
+    try:
+        report = await pretest_matrix_async(
+            variants=v_models,
+            personas=p_models,
+            competitors=c_models,
+            engines=engines or _DEFAULT_ENGINES,
+            llm_client=client,
+            queries_per_persona=queries_per_persona,
+            permutations=permutations,
+        )
+        if output_html_path:
+            render_pretest_html_report(report, output_path=output_html_path)
+        return report.model_dump(mode="json")
+    finally:
+        await client.aclose()
+
+
 def main() -> None:
     """CLI entrypoint for `egeo-mcp`."""
     mcp.run()

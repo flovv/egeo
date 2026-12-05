@@ -88,6 +88,21 @@ Renders a zero-dependency standalone HTML pitch report from a serialized `Evalua
   - `output_path: str = "./pitch_report.html"`
 - **Returns:** `{"status": "ok", "output_path": "...", "mean_rank_delta": ..., "top3_rate_after": ...}`.
 
+### 5. `pretest_specs`
+
+Pre-tests $M$ candidate `SpecVariant` concepts against $K$ `ConsumerPersona` segments and optionally exports a standalone HTML **Persona × Spec-Variant Heatmap**.
+
+- **Inputs:**
+  - `variants: list[dict]` — `SpecVariant` objects
+  - `personas: list[dict]` — `ConsumerPersona` objects (auto-synthesizes queries if `queries` is empty)
+  - `competitors: list[dict]` — Competing `ProductListing` objects
+  - `engines: list[str] | None`
+  - `queries_per_persona: int = 6`
+  - `provider: str = "auto"`
+  - `permutations: int = 1`
+  - `output_html_path: str | None = None`
+- **Returns:** Serialized `PretestMatrixReport` JSON (`overall_winner_id`, `winner_by_persona`, `variant_overall_mean_rank`, `cells`).
+
 ---
 
 ## Bundled Agent Skills

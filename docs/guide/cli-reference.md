@@ -123,6 +123,24 @@ egeo import-feed --source ./merchant_feed.tsv --format merchant-tsv --out ./comp
 
 ---
 
+### `egeo pretest`
+
+Pre-test $M$ candidate `SpecVariant` concepts against $K$ `ConsumerPersona` segments and render a standalone **Persona × Spec-Variant HTML Heatmap** (`pretest_heatmap.html`).
+
+```bash
+# Instant offline 3x3 demo
+egeo pretest --demo --provider mock --out ./pretest_demo
+
+# Custom variants & personas
+egeo pretest \
+  --variants ./variants.json \
+  --personas ./personas.json \
+  --competitors ./competitors.json \
+  --out ./pretest_results
+```
+
+---
+
 ## Input File Formats
 
 `egeo` loads datasets from either a single JSON file (`DatasetBundle`) or a directory containing:

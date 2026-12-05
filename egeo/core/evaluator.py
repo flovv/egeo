@@ -27,9 +27,14 @@ def _deterministic_shuffle(
     return shuffled
 
 
-def _format_rerank_prompt(query_text: str, candidates: list[ProductListing]) -> str:
+def _format_rerank_prompt(
+    query_text: str,
+    candidates: list[ProductListing],
+    *,
+    include_specs: bool = False,
+) -> str:
     blocks = [
-        f"--- PRODUCT ID: {prod.id} ---\n{prod.render_for_reranker()}"
+        f"--- PRODUCT ID: {prod.id} ---\n{prod.render_for_reranker(include_specs=include_specs)}"
         for prod in candidates
     ]
     return (
@@ -61,13 +66,16 @@ async def rerank_single(
     candidate_set: CandidateSet,
     permutation_seed: int,
     semaphore: asyncio.Semaphore,
+    include_specs: bool = False,
 ) -> SingleRerankResult:
     """Execute one LLM re-ranking call with deterministic shuffling and 1 retry on parse error."""
     shuffled = _deterministic_shuffle(
         candidate_set.candidates, candidate_set.query.id, permutation_seed
     )
     valid_ids = [c.id for c in shuffled]
-    user_prompt = _format_rerank_prompt(candidate_set.query.text, shuffled)
+    user_prompt = _format_rerank_prompt(
+        candidate_set.query.text, shuffled, include_specs=include_specs
+    )
 
     async with semaphore:
         last_err: Exception | None = None
@@ -124,6 +132,7 @@ async def evaluate_candidate_sets_async(
     engines: list[str],
     permutations: int = 2,
     max_concurrency: int = 8,
+    include_specs: bool = False,
 ) -> list[SingleRerankResult]:
     """Run re-ranking across all `(candidate_set, engine, permutation)` combinations."""
     semaphore = asyncio.Semaphore(max(1, max_concurrency))
@@ -134,6 +143,7 @@ async def evaluate_candidate_sets_async(
             candidate_set=cs,
             permutation_seed=perm,
             semaphore=semaphore,
+            include_specs=include_specs,
         )
         for cs in candidate_sets
         for engine in engines

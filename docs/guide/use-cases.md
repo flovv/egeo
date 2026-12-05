@@ -155,3 +155,31 @@ save_json([q.model_dump(mode="json") for q in queries], "benchmarks/toaster_quer
 > *"Load `product.json`, `competitors.json`, and `queries.json` from `./spring_launch`. Run `optimize_listing` via `egeo-mcp` across GPT-5, Claude Sonnet 4.5, and Gemini 3 Flash with `strict_factuality=True`. If `mean_rank_delta > 1.0` and `factuality.passed == True`, generate `./spring_launch/signoff_report.html` using `generate_pitch_report` and summarize the top 3 winning queries."*
 
 See the [MCP Integration Guide](mcp-integration.md) for setup instructions.
+
+---
+
+## Use Case 6: Pre-Launch Product Spec × Consumer Persona Pre-Testing
+
+**Scenario:** Before manufacturing SKU Variant A (€89, 5-year warranty, stamped steel) vs. Variant B (€119, 10-year warranty, forged full-tang), your product team wants to know which spec/price bundle wins AI shopping recommendations across different buyer personas.
+
+**Goal:** Run an automated $M \text{ Spec Variants} \times K \text{ Consumer Personas}$ matrix against the real top-9 market competitors and export a color-coded **Persona × Spec-Variant HTML Heatmap**.
+
+### CLI Quickstart (Built-In 3×3 Demo)
+
+```bash
+egeo pretest --demo --provider mock --out ./pretest_demo
+```
+
+Or run with your own JSON definitions against live LLMs:
+
+```bash
+egeo pretest \
+  --variants ./variants.json \
+  --personas ./personas.json \
+  --competitors ./competitors.json \
+  --engines openai/gpt-5,anthropic/claude-sonnet-4.5,google/gemini-3-flash-preview \
+  --out ./pretest_results
+```
+
+If any `ConsumerPersona` in `personas.json` has an empty `queries` list, `egeo` automatically synthesizes `--queries-per-persona` realistic constraint queries tailored to that persona's profile.
+

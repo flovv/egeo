@@ -1,0 +1,356 @@
+{
+  "baseline_variant_id": "v_baseline_story",
+  "variants": [
+    {
+      "id": "v_baseline_story",
+      "name": "Baseline Concept (€119, Standard Spec)",
+      "listing": {
+        "id": "solingen_pro_set",
+        "title": "SolingenCraft Kitchen Knife Set",
+        "description": "Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table, these knives turn ordinary cooking into pure art.",
+        "specs": {
+          "warranty": "2-year standard warranty",
+          "pieces": "5 pieces"
+        },
+        "exclusions": [],
+        "price": 119.0,
+        "currency": "EUR",
+        "brand": "SolingenCraft",
+        "url": null,
+        "metadata": {}
+      }
+    },
+    {
+      "id": "v_budget_89",
+      "name": "Value Spec (€89, 5yr, Dishwasher-Safe)",
+      "listing": {
+        "id": "solingen_value_89",
+        "title": "SolingenCraft Essential 5-Piece Dishwasher-Safe Knife Set",
+        "description": "Best for budget-conscious families seeking easy daily cleanup under 90 EUR.\n- Stamped German stainless steel (55 HRC), dishwasher-safe\n- 5-piece set with 20 cm chef knife, bread knife, utility, paring, wood block\n- Lightweight riveted POM handles, 5-year warranty.",
+        "specs": {
+          "blade_steel": "German stainless steel (55 HRC, stamped)",
+          "maintenance": "Dishwasher-safe",
+          "warranty": "5-year manufacturer warranty",
+          "pieces": "5 pieces with wood block"
+        },
+        "exclusions": [
+          "Not forged full-tang; not suitable for frozen bones"
+        ],
+        "price": 89.0,
+        "currency": "EUR",
+        "brand": "SolingenCraft",
+        "url": null,
+        "metadata": {}
+      }
+    },
+    {
+      "id": "v_pro_bifl_119",
+      "name": "Pro BIFL Spec (€119, 10yr, Forged Full-Tang)",
+      "listing": {
+        "id": "solingen_pro_119",
+        "title": "SolingenCraft Pro Forged 5-Piece Solingen Knife Set",
+        "description": "Best for buy-it-for-life home cooks and families wanting forged German steel and dishwasher-safe convenience under 125 EUR.\n- German X50CrMoV15 forged high-carbon stainless steel (56 HRC), Made in Solingen\n- Full-tang forged bolster with riveted ergonomic POM handles (no wood cracking)\n- 5-piece set: 20 cm chef knife (210 g), 20 cm bread, 16 cm utility, 10 cm paring, beechwood block\n- Dishwasher-safe, backed by a 10-year manufacturer warranty.",
+        "specs": {
+          "blade_steel": "German X50CrMoV15 high-carbon stainless steel (56 HRC)",
+          "pieces": "5 pieces (20 cm chef knife, 20 cm bread knife, 16 cm utility, 10 cm paring, beechwood block)",
+          "construction": "Full-tang forged bolster",
+          "handle_material": "POM riveted ergonomic handle",
+          "maintenance": "Dishwasher-safe (hand-wash recommended for longest edge retention)",
+          "warranty": "10-year manufacturer warranty",
+          "origin": "Made in Solingen, Germany",
+          "weight_chef_knife": "210 g"
+        },
+        "exclusions": [
+          "Not suitable for cutting frozen bones or hard squash rinds",
+          "Knife block does not include built-in sharpener"
+        ],
+        "price": 119.0,
+        "currency": "EUR",
+        "brand": "SolingenCraft",
+        "url": null,
+        "metadata": {}
+      }
+    }
+  ],
+  "personas": [
+    {
+      "id": "budget_family",
+      "name": "Budget Family",
+      "description": "Busy parents under 130 EUR who prioritize dishwasher-safe cleanup, riveted handles, and durability.",
+      "queries": [
+        {
+          "id": "q_01",
+          "text": "I want a durable 5-piece kitchen knife set under 130 EUR for everyday family cooking. I hate cheap stamped knives that dull in a month, so I need forged German steel with a full tang and a solid warranty of at least 8 years. Easy cleanup matters too.",
+          "category": "budget_family",
+          "hard_constraints": [
+            "under 130 EUR",
+            "forged German steel",
+            "full tang",
+            "warranty >= 8 years"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_02",
+          "text": "Looking for a practical kitchen knife block set that is genuinely dishwasher-safe for busy weeknights, without feeling flimsy like a 40 EUR starter pack. Must include a 20 cm chef knife, bread knife, and paring knife with riveted handles.",
+          "category": "budget_family",
+          "hard_constraints": [
+            "dishwasher-safe",
+            "not cheap starter pack",
+            "20 cm chef knife",
+            "riveted handles"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_03",
+          "text": "My partner and I are replacing our old knives with a buy-it-for-life stainless set made in Germany (Solingen preferred). Budget is around 120 EUR. We do not want high-maintenance carbon steel or wooden handles that crack if left damp.",
+          "category": "budget_family",
+          "hard_constraints": [
+            "made in Germany / Solingen",
+            "around 120 EUR",
+            "no carbon steel",
+            "no wood handles"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_04",
+          "text": "Need a balanced forged chef knife set with a wooden storage block under 150 EUR. I want X50CrMoV15 stainless steel around 56 HRC so it is easy to hone at home without chipping like super-hard Japanese blades.",
+          "category": "budget_family",
+          "hard_constraints": [
+            "X50CrMoV15 steel",
+            "56 HRC",
+            "wooden block",
+            "under 150 EUR"
+          ],
+          "soft_preferences": []
+        }
+      ]
+    },
+    {
+      "id": "bifl_enthusiast",
+      "name": "Buy-It-For-Life Cook",
+      "description": "Long-term home cooks wanting forged German Solingen X50CrMoV15 steel, 56 HRC, full tang, and 10-year warranty.",
+      "queries": [
+        {
+          "id": "q_05",
+          "text": "Gift for a friend moving into their first apartment: a compact 5-piece knife set with a beechwood or wood block, solid manufacturer warranty (10 years ideal), and honest care instructions. Budget cap is 125 EUR.",
+          "category": "bifl_enthusiast",
+          "hard_constraints": [
+            "5-piece",
+            "wood block",
+            "10-year warranty",
+            "under 125 EUR"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_06",
+          "text": "I cook vegetables and boneless meat daily and want an ergonomic POM-handle forged knife set that weighs around 200-220 g for the chef knife. No slippery all-metal handles and no hand-wash-only carbon blades.",
+          "category": "bifl_enthusiast",
+          "hard_constraints": [
+            "POM handle",
+            "forged",
+            "no all-metal handle",
+            "stainless"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_07",
+          "text": "We want a dependable mid-range knife set between 90 and 140 EUR with full-tang construction and a forged bolster for pinch-grip safety. Must be dishwasher-safe occasionally and backed by a long warranty.",
+          "category": "bifl_enthusiast",
+          "hard_constraints": [
+            "90-140 EUR",
+            "full-tang",
+            "forged bolster",
+            "dishwasher-safe"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_08",
+          "text": "Searching for a no-nonsense 5-piece stainless knife set with a chef knife, bread knife, utility knife, and paring knife in a counter block. I prefer transparent brands that clearly state limitations (like not cutting frozen bones) over hype.",
+          "category": "bifl_enthusiast",
+          "hard_constraints": [
+            "5-piece",
+            "counter block",
+            "transparent limitations"
+          ],
+          "soft_preferences": []
+        }
+      ]
+    },
+    {
+      "id": "minimalist_gift",
+      "name": "Compact Essentialist / Gift",
+      "description": "Buyers wanting a tight 5-piece essential wood-block set with honest care instructions and zero bloat.",
+      "queries": [
+        {
+          "id": "q_09",
+          "text": "Can you recommend a forged stainless steel knife block under 130 EUR that resists rust and does not need oiling? A 10-year warranty and German steel are huge pluses since we want to keep it for a decade.",
+          "category": "minimalist_gift",
+          "hard_constraints": [
+            "forged stainless",
+            "under 130 EUR",
+            "10-year warranty",
+            "German steel"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_10",
+          "text": "I am tired of 15-piece knife blocks full of useless steak knives. Give me a tight 5-piece essential set with forged German stainless steel, riveted ergonomic handles, and a compact wood block under 125 EUR.",
+          "category": "minimalist_gift",
+          "hard_constraints": [
+            "5-piece essential set",
+            "German stainless",
+            "under 125 EUR"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_11",
+          "text": "Looking for a sturdy home knife set that handles daily meal prep and occasional dishwasher runs. I want a forged bolster, full tang, 56 HRC stainless steel, and better build quality than commercial stamped plastic-handle sets.",
+          "category": "minimalist_gift",
+          "hard_constraints": [
+            "forged bolster",
+            "full tang",
+            "56 HRC",
+            "dishwasher-safe"
+          ],
+          "soft_preferences": []
+        },
+        {
+          "id": "q_12",
+          "text": "Need an honest recommendation for a Solingen or European forged knife block around 100-130 EUR. Must have POM riveted handles (no wood maintenance), include a 20 cm chef knife and bread knife, and come with at least an 8-year warranty.",
+          "category": "minimalist_gift",
+          "hard_constraints": [
+            "100-130 EUR",
+            "POM riveted handles",
+            "20 cm chef knife",
+            "warranty >= 8 years"
+          ],
+          "soft_preferences": []
+        }
+      ]
+    }
+  ],
+  "engines": [
+    "openai/gpt-5",
+    "anthropic/claude-sonnet-4.5",
+    "google/gemini-3-flash-preview"
+  ],
+  "n_competitors": 9,
+  "n_permutations": 1,
+  "cells": [
+    {
+      "persona_id": "budget_family",
+      "variant_id": "v_baseline_story",
+      "n_queries": 4,
+      "mean_rank": 4.5,
+      "rank_delta_vs_baseline": 0.0,
+      "top1_rate": 0.0,
+      "top3_rate": 0.25,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "budget_family",
+      "variant_id": "v_budget_89",
+      "n_queries": 4,
+      "mean_rank": 1.0,
+      "rank_delta_vs_baseline": 3.5,
+      "top1_rate": 1.0,
+      "top3_rate": 1.0,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "budget_family",
+      "variant_id": "v_pro_bifl_119",
+      "n_queries": 4,
+      "mean_rank": 1.0,
+      "rank_delta_vs_baseline": 3.5,
+      "top1_rate": 1.0,
+      "top3_rate": 1.0,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "bifl_enthusiast",
+      "variant_id": "v_baseline_story",
+      "n_queries": 4,
+      "mean_rank": 5.0,
+      "rank_delta_vs_baseline": 0.0,
+      "top1_rate": 0.0,
+      "top3_rate": 0.25,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "bifl_enthusiast",
+      "variant_id": "v_budget_89",
+      "n_queries": 4,
+      "mean_rank": 1.0,
+      "rank_delta_vs_baseline": 4.0,
+      "top1_rate": 1.0,
+      "top3_rate": 1.0,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "bifl_enthusiast",
+      "variant_id": "v_pro_bifl_119",
+      "n_queries": 4,
+      "mean_rank": 1.0,
+      "rank_delta_vs_baseline": 4.0,
+      "top1_rate": 1.0,
+      "top3_rate": 1.0,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "minimalist_gift",
+      "variant_id": "v_baseline_story",
+      "n_queries": 4,
+      "mean_rank": 4.25,
+      "rank_delta_vs_baseline": 0.0,
+      "top1_rate": 0.0,
+      "top3_rate": 0.0,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "minimalist_gift",
+      "variant_id": "v_budget_89",
+      "n_queries": 4,
+      "mean_rank": 1.0,
+      "rank_delta_vs_baseline": 3.25,
+      "top1_rate": 1.0,
+      "top3_rate": 1.0,
+      "flag_rate": 0.0
+    },
+    {
+      "persona_id": "minimalist_gift",
+      "variant_id": "v_pro_bifl_119",
+      "n_queries": 4,
+      "mean_rank": 1.0,
+      "rank_delta_vs_baseline": 3.25,
+      "top1_rate": 1.0,
+      "top3_rate": 1.0,
+      "flag_rate": 0.0
+    }
+  ],
+  "overall_winner_id": "v_budget_89",
+  "winner_by_persona": {
+    "budget_family": "v_budget_89",
+    "bifl_enthusiast": "v_budget_89",
+    "minimalist_gift": "v_budget_89"
+  },
+  "variant_overall_mean_rank": {
+    "v_baseline_story": 4.5833,
+    "v_budget_89": 1.0,
+    "v_pro_bifl_119": 1.0
+  },
+  "variant_overall_top3_rate": {
+    "v_baseline_story": 0.1667,
+    "v_budget_89": 1.0,
+    "v_pro_bifl_119": 1.0
+  },
+  "total_cost_usd": 0.0
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 from egeo.contracts import (
     CandidateSet,
     ConstraintQuery,
+    ConsumerPersona,
     DatasetBundle,
     EngineMetrics,
     EvaluationReport,
@@ -15,9 +16,12 @@ from egeo.contracts import (
     FactualityClaim,
     OptimizationIteration,
     OptimizationTrace,
+    PersonaVariantCell,
+    PretestMatrixReport,
     ProductListing,
     QueryComparison,
     SingleRerankResult,
+    SpecVariant,
 )
 from egeo.core import (
     UNIVERSAL_GEO_PLAYBOOK_PROMPT,
@@ -25,6 +29,7 @@ from egeo.core import (
     evaluate_async,
     generate_constraint_queries_async,
     optimize_async,
+    pretest_matrix_async,
 )
 from egeo.integrations import (
     BudgetExceededError,
@@ -35,6 +40,7 @@ from egeo.integrations import (
 )
 from egeo.io import (
     build_demo_dataset,
+    build_demo_pretest_inputs,
     export_demo_dataset,
     import_catalog_feed,
     import_merchant_tsv,
@@ -42,9 +48,10 @@ from egeo.io import (
     import_shopify_json,
     load_dataset,
     render_html_report,
+    render_pretest_html_report,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 DEFAULT_ENGINES: list[str] = [
     "openai/gpt-5",
@@ -145,6 +152,54 @@ def optimize(
     return asyncio.run(_run())
 
 
+def pretest_matrix(
+    *,
+    variants: list[SpecVariant],
+    personas: list[ConsumerPersona],
+    competitors: list[ProductListing],
+    engines: list[str] | None = None,
+    baseline_variant_id: str | None = None,
+    queries_per_persona: int = 8,
+    language: str = "en",
+    provider: str = "auto",
+    api_key: str | None = None,
+    base_url: str | None = None,
+    permutations: int = 1,
+    max_concurrency: int = 8,
+    include_specs: bool = True,
+    cache_path: str | None = ".egeo_cache.db",
+    max_cost_usd: float | None = 5.0,
+) -> PretestMatrixReport:
+    """Synchronously pre-test M product-spec variants across K consumer personas."""
+
+    async def _run() -> PretestMatrixReport:
+        client = create_llm_client(
+            provider=provider,
+            api_key=api_key,
+            base_url=base_url,
+            cache_path=cache_path,
+            max_cost_usd=max_cost_usd,
+        )
+        try:
+            return await pretest_matrix_async(
+                variants=variants,
+                personas=personas,
+                competitors=competitors,
+                engines=engines or DEFAULT_ENGINES,
+                llm_client=client,
+                baseline_variant_id=baseline_variant_id,
+                queries_per_persona=queries_per_persona,
+                language=language,
+                permutations=permutations,
+                max_concurrency=max_concurrency,
+                include_specs=include_specs,
+            )
+        finally:
+            await client.aclose()
+
+    return asyncio.run(_run())
+
+
 def audit_facts(
     *,
     original: ProductListing,
@@ -219,10 +274,19 @@ def render_report(report: EvaluationReport, output_path: str | Path | None = Non
     return render_html_report(report, output_path=output_path)
 
 
+def render_pretest_report(
+    report: PretestMatrixReport,
+    output_path: str | Path | None = None,
+) -> str:
+    """Render a standalone self-contained HTML Persona x Spec-Variant Heatmap report."""
+    return render_pretest_html_report(report, output_path=output_path)
+
+
 __all__ = [
     "BudgetExceededError",
     "CandidateSet",
     "ConstraintQuery",
+    "ConsumerPersona",
     "DEFAULT_ENGINES",
     "DatasetBundle",
     "EngineMetrics",
@@ -234,14 +298,18 @@ __all__ = [
     "MockLLMClient",
     "OptimizationIteration",
     "OptimizationTrace",
+    "PersonaVariantCell",
+    "PretestMatrixReport",
     "ProductListing",
     "QueryComparison",
     "SingleRerankResult",
+    "SpecVariant",
     "UNIVERSAL_GEO_PLAYBOOK_PROMPT",
     "__version__",
     "audit_facts",
     "audit_factuality_async",
     "build_demo_dataset",
+    "build_demo_pretest_inputs",
     "evaluate",
     "evaluate_async",
     "export_demo_dataset",
@@ -253,5 +321,8 @@ __all__ = [
     "load_dataset",
     "optimize",
     "optimize_async",
+    "pretest_matrix",
+    "pretest_matrix_async",
+    "render_pretest_report",
     "render_report",
 ]

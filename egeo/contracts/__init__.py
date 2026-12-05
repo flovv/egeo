@@ -3,9 +3,11 @@
 from egeo.contracts.models import (
     CandidateSet,
     ConstraintQuery,
+    ConsumerPersona,
     DatasetBundle,
     ProductListing,
     SpecValue,
+    SpecVariant,
 )
 from egeo.contracts.results import (
     EngineMetrics,
@@ -14,6 +16,8 @@ from egeo.contracts.results import (
     FactualityClaim,
     OptimizationIteration,
     OptimizationTrace,
+    PersonaVariantCell,
+    PretestMatrixReport,
     QueryComparison,
     SingleRerankResult,
 )
@@ -21,6 +25,7 @@ from egeo.contracts.results import (
 __all__ = [
     "CandidateSet",
     "ConstraintQuery",
+    "ConsumerPersona",
     "DatasetBundle",
     "EngineMetrics",
     "EvaluationReport",
@@ -28,8 +33,11 @@ __all__ = [
     "FactualityClaim",
     "OptimizationIteration",
     "OptimizationTrace",
+    "PersonaVariantCell",
+    "PretestMatrixReport",
     "ProductListing",
     "QueryComparison",
     "SingleRerankResult",
     "SpecValue",
+    "SpecVariant",
 ]
