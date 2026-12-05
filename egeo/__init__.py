@@ -6,6 +6,7 @@ import asyncio
 from pathlib import Path
 
 from egeo.contracts import (
+    AgentReadinessReport,
     CandidateSet,
     ConstraintQuery,
     ConsumerPersona,
@@ -20,12 +21,15 @@ from egeo.contracts import (
     PretestMatrixReport,
     ProductListing,
     QueryComparison,
+    ReadinessCheck,
     SingleRerankResult,
     SpecVariant,
 )
 from egeo.core import (
     UNIVERSAL_GEO_PLAYBOOK_PROMPT,
+    audit_agent_readiness,
     audit_factuality_async,
+    build_schema_org_jsonld,
     evaluate_async,
     generate_constraint_queries_async,
     optimize_async,
@@ -51,7 +55,7 @@ from egeo.io import (
     render_pretest_html_report,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 DEFAULT_ENGINES: list[str] = [
     "openai/gpt-5",
@@ -282,7 +286,24 @@ def render_pretest_report(
     return render_pretest_html_report(report, output_path=output_path)
 
 
+def audit_readiness(
+    listing: ProductListing,
+    *,
+    queries: list[ConstraintQuery] | None = None,
+    competitors: list[ProductListing] | None = None,
+    top_k: int = 10,
+) -> AgentReadinessReport:
+    """Audit Gate-1 BM25 retrieval recall, Cold-Start Trust signals, and Schema.org readiness."""
+    return audit_agent_readiness(listing, queries=queries, competitors=competitors, top_k=top_k)
+
+
+def export_jsonld(listing: ProductListing) -> dict[str, object]:
+    """Generate machine-readable Schema.org Product JSON-LD for agentic discovery."""
+    return build_schema_org_jsonld(listing)
+
+
 __all__ = [
+    "AgentReadinessReport",
     "BudgetExceededError",
     "CandidateSet",
     "ConstraintQuery",
@@ -302,17 +323,22 @@ __all__ = [
     "PretestMatrixReport",
     "ProductListing",
     "QueryComparison",
+    "ReadinessCheck",
     "SingleRerankResult",
     "SpecVariant",
     "UNIVERSAL_GEO_PLAYBOOK_PROMPT",
     "__version__",
+    "audit_agent_readiness",
     "audit_facts",
     "audit_factuality_async",
+    "audit_readiness",
     "build_demo_dataset",
     "build_demo_pretest_inputs",
+    "build_schema_org_jsonld",
     "evaluate",
     "evaluate_async",
     "export_demo_dataset",
+    "export_jsonld",
     "generate_queries",
     "import_catalog_feed",
     "import_merchant_tsv",

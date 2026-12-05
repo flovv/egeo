@@ -155,3 +155,26 @@ class PretestMatrixReport(BaseModel):
     variant_overall_top3_rate: dict[str, float]
     total_cost_usd: float = 0.0
 
+
+class ReadinessCheck(BaseModel):
+    """Single diagnostic check for agent-first brand readiness (Gate 1 + Schema.org + Trust)."""
+
+    code: str
+    status: Literal["pass", "warn", "fail"]
+    message: str
+    recommendation: str | None = None
+
+
+class AgentReadinessReport(BaseModel):
+    """Gate 1 retrieval recall, Cold-Start Trust audit, and Schema.org JSON-LD readiness report."""
+
+    product_id: str
+    agent_readiness_score: float = Field(..., ge=0.0, le=100.0)
+    checks: list[ReadinessCheck]
+    recall_at_k: float | None = None
+    top_k: int = 10
+    mean_bm25_rank: float | None = None
+    missing_query_terms: list[str] = Field(default_factory=list)
+    json_ld: dict[str, object] = Field(default_factory=dict)
+
+

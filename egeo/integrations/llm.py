@@ -360,6 +360,23 @@ class MockLLMClient:
             if re.search(r"(not suitable for|limitations|nicht geeignet)", body, re.I):
                 structure_bonus += 0.08
 
+            # Cold-start trust & fulfillment signals
+            trust_adj = 0.0
+            if "availability: out of stock" in body.lower():
+                trust_adj -= 2.0
+            rev_m = re.search(r"reviews:\s*([0-9.]+)/5\.0\s*\((\d+)\s*reviews\)", body, re.I)
+            if rev_m:
+                rating_val = float(rev_m.group(1))
+                rev_cnt = int(rev_m.group(2))
+                if rating_val >= 4.3 and rev_cnt >= 50:
+                    trust_adj += 0.12
+                elif rev_cnt == 0:
+                    trust_adj -= 0.04
+            if re.search(r"third-party mentions:", body, re.I):
+                trust_adj += 0.08
+            if re.search(r"(30|60|90)-day returns", body, re.I):
+                trust_adj += 0.05
+
             # Penalize manipulative / prompt-injection text
             penalty = 0.0
             if _ADVERSARIAL_PATTERNS.search(body):
@@ -370,7 +387,7 @@ class MockLLMClient:
             tie = ((sum(ord(c) for c in pid) % 13) * 0.001) + engine_bias * (
                 1 if structure_bonus > 0.2 else 0
             )
-            score = overlap + structure_bonus + tie - penalty
+            score = overlap + structure_bonus + trust_adj + tie - penalty
             scored.append((score, pid))
 
         scored.sort(key=lambda item: item[0], reverse=True)

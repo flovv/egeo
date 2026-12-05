@@ -54,6 +54,7 @@ Empirical research (*E-GEO: A Testbed for Generative Engine Optimization in E-Co
 | **Statistical Rigor** | Reports 95% paired bootstrap confidence intervals, two-sided Wilcoxon signed-rank p-values, Top-1 / Top-3 recommendation share, and per-engine breakdowns. |
 | **Standalone HTML Pitch Reports** | Exports a single, zero-dependency HTML report with KPI cards, multi-LLM charts, side-by-side word diffs, and filterable query-level rationales — ready to email or present in a sales call. |
 | **Persona × Spec Pre-Testing** | Pre-tests $M$ product-spec/price concepts across $K$ consumer personas (`egeo pretest` / `pretest_specs` MCP tool) and exports a color-coded **Persona × Spec-Variant HTML Heatmap**. |
+| **Gate-1 Readiness & Schema.org JSON-LD** | Audits Cold-Start Trust signals (`rating`, `review_count`, `shipping_days`, `return_window_days`, `in_stock`, `third_party_mentions`), runs BM25 Gate-1 recall + vocabulary-gap analysis, and exports ready-to-embed **Schema.org `Product` JSON-LD** (`egeo readiness`). |
 | **Agentic-Native MCP Server** | Ships `egeo-mcp` (FastMCP) so Claude Desktop, Claude Code, Codex, Goose, and Antigravity can audit and optimize product feeds autonomously. |
 | **Catalog Feed Importers** | Converts **Shopify JSON** (`/products.json`) and **Google Merchant Center feeds** (RSS/Atom XML & TSV) directly into `egeo`-ready `ProductListing` JSON via `egeo import-feed`. |
 | **Resilient HTTP, Cache & Cost Guard** | Exponential backoff retries on `429`/`5xx`, SQLite content-hash caching (`.egeo_cache.db`, saving 60–80% on repeated runs), and a hard `max_cost_usd` budget cap. |
@@ -161,6 +162,7 @@ Exposed MCP tools:
 - `audit_factuality` — Two-stage hallucination & compliance check against ground-truth PIM specs.
 - `generate_pitch_report` — Renders a standalone HTML audit report from an `EvaluationReport` JSON payload.
 - `pretest_specs` — Pre-tests $M$ product-spec variants against $K$ consumer personas and optionally exports a standalone HTML heatmap.
+- `audit_agent_readiness` — Audits Gate-1 BM25 retrieval recall, Cold-Start Trust signals, and exports Schema.org `Product` JSON-LD.
 
 See [MCP Integration Guide](docs/guide/mcp-integration.md) for full schemas and agent prompts.
 

@@ -103,6 +103,17 @@ Pre-tests $M$ candidate `SpecVariant` concepts against $K$ `ConsumerPersona` seg
   - `output_html_path: str | None = None`
 - **Returns:** Serialized `PretestMatrixReport` JSON (`overall_winner_id`, `winner_by_persona`, `variant_overall_mean_rank`, `cells`).
 
+### 6. `audit_agent_readiness`
+
+Audits Gate-1 BM25 retrieval recall, Cold-Start Trust signals (`rating`, `review_count`, `shipping_days`, `return_window_days`, `in_stock`, `third_party_mentions`), and generates machine-readable **Schema.org `Product` JSON-LD**.
+
+- **Inputs:**
+  - `product: dict` — Target `ProductListing`
+  - `queries: list[dict] | None = None`
+  - `competitors: list[dict] | None = None`
+  - `top_k: int = 10`
+- **Returns:** Serialized `AgentReadinessReport` JSON (`agent_readiness_score`, `checks`, `recall_at_k`, `missing_query_terms`, `json_ld`).
+
 ---
 
 ## Bundled Agent Skills

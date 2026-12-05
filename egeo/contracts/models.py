@@ -31,20 +31,53 @@ class ProductListing(BaseModel):
     currency: str = Field(default="EUR", description="ISO 4217 currency code.")
     brand: str | None = Field(default=None, description="Brand or manufacturer name.")
     url: str | None = Field(default=None, description="Optional canonical product URL.")
+    rating: float | None = Field(
+        default=None, ge=0.0, le=5.0, description="Average star rating (0.0-5.0)."
+    )
+    review_count: int | None = Field(
+        default=None, ge=0, description="Number of verified customer reviews (0 for cold-start launch)."
+    )
+    shipping_days: int | None = Field(
+        default=None, ge=0, description="Estimated delivery time in days."
+    )
+    return_window_days: int | None = Field(
+        default=None, ge=0, description="Return / trial window in days (e.g. 30, 60)."
+    )
+    in_stock: bool = Field(default=True, description="Current inventory availability.")
+    third_party_mentions: list[str] = Field(
+        default_factory=list,
+        description="Earned media / third-party citations (e.g. 'Wirecutter pick', 'r/BuyItForLife').",
+    )
     metadata: dict[str, Any] = Field(default_factory=dict, description="Arbitrary extra fields.")
 
     def render_for_reranker(self, *, include_specs: bool = False) -> str:
         """Render the listing into a clean, compact text block for an LLM re-ranker.
 
         By default (`include_specs=False`), only the public storefront copy (`title`, `brand`,
-        `price`, `description`) is shown to the re-ranker, mirroring real e-commerce RAG feeds.
-        Set `include_specs=True` when passing full PIM ground-truth data to the GEO rewriter.
+        `price`, trust/fulfillment signals, `description`) is shown to the re-ranker, mirroring
+        real e-commerce RAG feeds. Set `include_specs=True` when passing full PIM ground-truth
+        data to the GEO rewriter or pre-testing specs.
         """
         lines: list[str] = [f"Title: {self.title}"]
         if self.brand:
             lines.append(f"Brand: {self.brand}")
         if self.price is not None:
             lines.append(f"Price: {self.price:.2f} {self.currency}")
+        if not self.in_stock:
+            lines.append("Availability: Out of stock")
+        if self.rating is not None or self.review_count is not None:
+            r_str = f"{self.rating:.1f}/5.0" if self.rating is not None else "unrated"
+            c_str = f"{self.review_count} reviews" if self.review_count is not None else "unknown count"
+            lines.append(f"Reviews: {r_str} ({c_str})")
+        fulfillment: list[str] = []
+        if self.shipping_days is not None:
+            fulfillment.append(f"{self.shipping_days}-day shipping")
+        if self.return_window_days is not None:
+            fulfillment.append(f"{self.return_window_days}-day returns")
+        if fulfillment:
+            lines.append("Fulfillment: " + ", ".join(fulfillment))
+        if self.third_party_mentions:
+            lines.append("Third-Party Mentions: " + "; ".join(self.third_party_mentions))
         lines.append(f"Description: {self.description}")
         if include_specs and self.specs:
             spec_parts = []
@@ -63,6 +96,16 @@ class ProductListing(BaseModel):
             parts.append(f"Brand: {self.brand}")
         if self.price is not None:
             parts.append(f"Price: {self.price:.2f} {self.currency}")
+        if self.rating is not None:
+            parts.append(f"Rating: {self.rating:.1f}/5.0")
+        if self.review_count is not None:
+            parts.append(f"Reviews: {self.review_count}")
+        if self.shipping_days is not None:
+            parts.append(f"Shipping: {self.shipping_days} days")
+        if self.return_window_days is not None:
+            parts.append(f"Returns: {self.return_window_days} days")
+        for mention in self.third_party_mentions:
+            parts.append(f"Mention: {mention}")
         for key, val in self.specs.items():
             formatted = ", ".join(val) if isinstance(val, list) else str(val)
             parts.append(f"{key}: {formatted}")

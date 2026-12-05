@@ -141,6 +141,20 @@ egeo pretest \
 
 ---
 
+### `egeo readiness`
+
+Audit **Gate-1 BM25 retrieval recall**, **Cold-Start Trust signals** (`rating`, `review_count`, `shipping_days`, `return_window_days`, `in_stock`, `third_party_mentions`), and export machine-readable **Schema.org `Product` JSON-LD**.
+
+```bash
+egeo readiness \
+  --product ./demo/product.json \
+  --queries ./demo/queries.json \
+  --competitors ./demo/competitors.json \
+  --export-jsonld ./product_schema.json
+```
+
+---
+
 ## Input File Formats
 
 `egeo` loads datasets from either a single JSON file (`DatasetBundle`) or a directory containing:

@@ -308,5 +308,51 @@ def pretest_cmd(
     )
 
 
+@app.command("readiness")
+def readiness_cmd(
+    product: Path = typer.Option(..., "--product", help="Target ProductListing JSON."),
+    queries: Path | None = typer.Option(None, "--queries", help="Optional queries JSON/CSV/JSONL for Gate-1 recall."),
+    competitors: Path | None = typer.Option(None, "--competitors", help="Optional competitors JSON/CSV/JSONL."),
+    top_k: int = typer.Option(10, "--top-k", min=1, max=50),
+    export_jsonld: Path | None = typer.Option(None, "--export-jsonld", help="Optional path to save Schema.org JSON-LD."),
+    out: Path | None = typer.Option(None, "--out", "-o", help="Optional path to save full readiness JSON report."),
+) -> None:
+    """Audit Gate-1 Retrieval readiness, Cold-Start Trust signals, and export Schema.org Product JSON-LD."""
+    from egeo.core.readiness import audit_agent_readiness
+    from egeo.io.loaders import load_products, load_queries
+
+    prod = load_product(product)
+    q_list = load_queries(queries) if queries else None
+    c_list = load_products(competitors) if competitors else None
+    report = audit_agent_readiness(prod, queries=q_list, competitors=c_list, top_k=top_k)
+
+    color = "green" if report.agent_readiness_score >= 80 else ("yellow" if report.agent_readiness_score >= 55 else "red")
+    console.print(
+        Panel.fit(
+            f"[bold]{prod.title}[/bold] (`{prod.id}`)\n"
+            f"Agent-Readiness Score: [{color}][bold]{report.agent_readiness_score:.1f} / 100[/bold][/{color}]"
+            + (
+                f"\nGate-1 BM25 Recall@{report.top_k}: {report.recall_at_k:.0%} (mean rank #{report.mean_bm25_rank:.2f})"
+                if report.recall_at_k is not None
+                else ""
+            ),
+            title="egeo Agent-First Brand Readiness",
+            border_style="blue",
+        )
+    )
+    for chk in report.checks:
+        tag = {"pass": "[green]PASS[/green]", "warn": "[yellow]WARN[/yellow]", "fail": "[red]FAIL[/red]"}[chk.status]
+        console.print(f"  {tag} [bold]{chk.code}[/bold]: {chk.message}")
+        if chk.recommendation:
+            console.print(f"       [dim]-> {chk.recommendation}[/dim]")
+
+    if export_jsonld is not None:
+        save_json(report.json_ld, export_jsonld)
+        console.print(f"[green]Schema.org JSON-LD written to[/green] {export_jsonld.resolve()}")
+    if out is not None:
+        save_json(report, out)
+        console.print(f"[green]Readiness report written to[/green] {out.resolve()}")
+
+
 if __name__ == "__main__":
     app()

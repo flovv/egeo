@@ -211,6 +211,23 @@ async def pretest_specs(
         await client.aclose()
 
 
+@mcp.tool()
+def audit_agent_readiness(
+    product: dict[str, Any],
+    queries: list[dict[str, Any]] | None = None,
+    competitors: list[dict[str, Any]] | None = None,
+    top_k: int = 10,
+) -> dict[str, Any]:
+    """Audit Gate-1 BM25 retrieval recall, Cold-Start Trust signals, and Schema.org JSON-LD readiness."""
+    from egeo.core.readiness import audit_agent_readiness as _audit_readiness
+
+    prod = ProductListing.model_validate(product)
+    q_models = [ConstraintQuery.model_validate(q) for q in queries] if queries else None
+    c_models = [ProductListing.model_validate(c) for c in competitors] if competitors else None
+    report = _audit_readiness(prod, queries=q_models, competitors=c_models, top_k=top_k)
+    return report.model_dump(mode="json")
+
+
 def main() -> None:
     """CLI entrypoint for `egeo-mcp`."""
     mcp.run()
