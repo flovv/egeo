@@ -17,5 +17,6 @@ Welcome to **`egeo`** — the local-first, open-core Generative Engine Optimizat
 1. **No Blackbox:** Every prompt, shuffle seed, rank delta, bootstrap interval, and factuality verdict is inspectable and reproducible locally.
 2. **Query-Blind Optimization:** Sellers never know exact future shopper prompts. `egeo` optimizes a transferable rewriting strategy on a training split and validates strictly on held-out queries.
 3. **Zero-Hallucination Guarantee:** The two-stage Fact-Guard prevents invented specs, dimensions, warranties, or safety certifications from ever shipping to production feeds.
-4. **White-Hat by Construction:** Every re-ranker call includes an adversarial defense clause (`questionable_products`) that penalizes prompt injections and hype.
-5. **Local-First & Cost-Controlled:** SQLite content-hash caching (`.egeo_cache.db`) and a hard `max_cost_usd` cap keep experimentation fast and predictable.
+4. **White-Hat by Construction:** Every re-ranker call includes an adversarial defense clause (`questionable_products`) that penalizes prompt injections, "Toolflation", and hype.
+5. **Agent-First Brand Ready:** Covers both **Gate-1 Retrieval & Schema.org JSON-LD** (`egeo readiness`) and **Persona × Spec Pre-Testing** (`egeo pretest`) alongside Gate-2 Re-Ranking.
+6. **Local-First & Cost-Controlled:** SQLite content-hash caching (`.egeo_cache.db`) and a hard `max_cost_usd` cap keep experimentation fast and predictable.

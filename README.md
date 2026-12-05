@@ -18,12 +18,13 @@ Conversational shopping assistants (ChatGPT Search, Amazon Rufus, Claude, Gemini
 1. **Gate 1 — Retrieval (SEO & Feeds):** A retriever pulls ~10 candidate products from the catalog.
 2. **Gate 2 — LLM Re-Ranking (GEO):** An LLM re-ranker reads those 10 product descriptions and ranks them against the shopper's multi-sentence constraints (budget, durability, materials, maintenance, compatibility).
 
-Empirical research (*E-GEO: A Testbed for Generative Engine Optimization in E-Commerce*, Bagga et al., MIT & Columbia, NeurIPS 2026, [arXiv:2511.20867](https://arxiv.org/abs/2511.20867)) proved two things that break traditional agency copywriting:
+Empirical research in 2026 has rewritten the rules of e-commerce visibility:
 
-- **Emotional "storytelling" copy destroys AI rankings** — rewriting listings with vague marketing prose caused products to drop **-4.03 positions on average** (out of 10) because concrete specs were diluted.
-- **Systematic, query-blind prompt meta-optimization beats manual heuristics** across all five major LLMs (GPT-5, Claude Sonnet 4.5, Gemini 3 Flash, DeepSeek V3.2, Llama 4 Maverick), converging on a **universal GEO playbook**: explicit constraint/use-case fit, high information density, scannable specs, honest exclusions, and strict factuality.
+- **Emotional "storytelling" copy destroys AI rankings:** In *E-GEO* (MIT & Columbia, NeurIPS 2026, [arXiv:2511.20867](https://arxiv.org/abs/2511.20867)), rewriting product listings into vague marketing prose caused products to drop **-4.03 positions on average** (out of 10), while query-blind prompt meta-optimization beat manual heuristics across all five major LLMs.
+- **Offline hacks don't survive live retrieval — and seller agents cause "Toolflation":** Follow-up studies (*LIVE-GEO*, [arXiv:2611.01126](https://arxiv.org/abs/2611.01126); *Toolflation*, [arXiv:2610.28454](https://arxiv.org/abs/2610.28454); *A Cue's Hidden Price*, [arXiv:2610.25843](https://arxiv.org/abs/2610.25843)) show that ungrounded hype, badge framing, and covert brand injection distort AI markets and break under live retrieval and defense filters.
+- **AI shopping agents fail when constraints and policies are implicit:** Benchmarks (*Visa Agentic Commerce Benchmark*, [arXiv:2612.03215](https://arxiv.org/abs/2612.03215); *Thinking Harder Doesn't Lead to Better Choices*, [arXiv:2611.22033](https://arxiv.org/abs/2611.22033)) show that extra reasoning increases agent *confidence* rather than *correctness* — making explicit specs, honest exclusions, and machine-readable offers/return policies essential for **agent-first brands**.
 
-`egeo` turns that research into a **transparent, no-blackbox Python package, CLI, and MCP server** you can run locally on your own product feeds, PIM exports, and client pitches.
+`egeo` turns this entire body of research into a **transparent, no-blackbox Python package, CLI, and MCP server** covering the full agent-first loop: **Pre-Test Specs (`egeo pretest`) → Gate-1 Retrieval & Schema.org Readiness (`egeo readiness`) → Gate-2 Re-Ranking Optimization (`egeo optimize`) → Zero-Hallucination Fact-Guard (`egeo audit-facts`)**.
 
 ---
 
