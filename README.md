@@ -1,94 +1,93 @@
 # egeo
 
-**Local-first Generative Engine Optimization (GEO) simulator, reflective meta-optimizer, strict Fact-Guard, and Model Context Protocol (MCP) server for e-commerce.**
+**Test and improve how AI shopping assistants rank your products — before you rewrite a single page or manufacture a new SKU.**
 
 [![CI](https://github.com/flovv/egeo/actions/workflows/ci.yml/badge.svg)](https://github.com/flovv/egeo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![MCP Server](https://img.shields.io/badge/MCP-egeo--mcp-6366f1.svg)](docs/guide/mcp-integration.md)
 
-**Docs:** [Overview](docs/index.md) · [Quickstart](docs/guide/quickstart.md) · [Use Cases](docs/guide/use-cases.md) · [Methodology](docs/guide/methodology.md) · [CLI Reference](docs/guide/cli-reference.md) · [MCP Integration](docs/guide/mcp-integration.md)
+[Docs](docs/index.md) · [Quickstart](docs/guide/quickstart.md) · [Use Cases](docs/guide/use-cases.md) · [Methodology](docs/guide/methodology.md) · [CLI Reference](docs/guide/cli-reference.md) · [MCP Setup](docs/guide/mcp-integration.md)
 
 ---
 
-## Why `egeo`?
+## Why most product descriptions lose in AI search
 
-Conversational shopping assistants (ChatGPT Search, Amazon Rufus, Claude, Gemini) operate as **two-stage RAG systems**:
+When a shopper asks ChatGPT, Amazon Rufus, Claude, or Gemini for a product recommendation, two things happen:
 
-1. **Gate 1 — Retrieval (SEO & Feeds):** A retriever pulls ~10 candidate products from the catalog.
-2. **Gate 2 — LLM Re-Ranking (GEO):** An LLM re-ranker reads those 10 product descriptions and ranks them against the shopper's multi-sentence constraints (budget, durability, materials, maintenance, compatibility).
+1. **Retrieval (SEO & feeds):** A search index pulls roughly 10 candidate products.
+2. **Re-ranking (GEO):** A language model reads those 10 descriptions and decides which 1 to 3 products to recommend.
 
-Empirical research in 2026 has rewritten the rules of e-commerce visibility:
+In 2026, researchers at MIT and Columbia (*E-GEO*, NeurIPS 2026, [arXiv:2511.20867](https://arxiv.org/abs/2511.20867)) tested **13,746 real, multi-sentence shopping requests** against 10 Amazon listings each across five major models. Their clearest finding:
 
-- **Emotional "storytelling" copy destroys AI rankings:** In *E-GEO* (MIT & Columbia, NeurIPS 2026, [arXiv:2511.20867](https://arxiv.org/abs/2511.20867)), rewriting product listings into vague marketing prose caused products to drop **-4.03 positions on average** (out of 10), while query-blind prompt meta-optimization beat manual heuristics across all five major LLMs.
-- **Offline hacks don't survive live retrieval — and seller agents cause "Toolflation":** Follow-up studies (*LIVE-GEO*, [arXiv:2611.01126](https://arxiv.org/abs/2611.01126); *Toolflation*, [arXiv:2610.28454](https://arxiv.org/abs/2610.28454); *A Cue's Hidden Price*, [arXiv:2610.25843](https://arxiv.org/abs/2610.25843)) show that ungrounded hype, badge framing, and covert brand injection distort AI markets and break under live retrieval and defense filters.
-- **AI shopping agents fail when constraints and policies are implicit:** Benchmarks (*Visa Agentic Commerce Benchmark*, [arXiv:2612.03215](https://arxiv.org/abs/2612.03215); *Thinking Harder Doesn't Lead to Better Choices*, [arXiv:2611.22033](https://arxiv.org/abs/2611.22033)) show that extra reasoning increases agent *confidence* rather than *correctness* — making explicit specs, honest exclusions, and machine-readable offers/return policies essential for **agent-first brands**.
+> **Rewriting product copy into emotional "storytelling" dropped products by an average of 4.03 places out of 10.**
 
-`egeo` turns this entire body of research into a **transparent, no-blackbox Python package, CLI, and MCP server** covering the full agent-first loop: **Pre-Test Specs (`egeo pretest`) → Gate-1 Retrieval & Schema.org Readiness (`egeo readiness`) → Gate-2 Re-Ranking Optimization (`egeo optimize`) → Zero-Hallucination Fact-Guard (`egeo audit-facts`)**.
+The reason is simple. Shoppers ask AI assistants specific questions (*"under €130, forged steel, dishwasher-safe, at least an 8-year warranty, no wooden handles"*). When a description trades concrete facts for lifestyle adjectives, the model recommends a competitor whose facts are easier to verify.
 
 ---
 
-## Architecture
+## See the difference in 10 seconds
 
-```text
-[Target Listing + PIM Specs] ──┐
-                               ├──► [egeo Multi-LLM Re-Ranker] ──► [Paired Rank Delta + 95% CI]
-[Top-N Competitors +        ──┘     (Shuffled + Defense Clause)     (Top-3 Share + HTML Pitch Report)
- Long-Form Constraint Queries]
-
-                 ▲                               │
-                 │                               ▼
-     [2-Stage Fact-Guard] ◄──── [Reflective Meta-Optimizer]
-  (Deterministic + Claim Check)   (Query-Blind Train/Val Loop)
-```
-
----
-
-## Core Capabilities
-
-| Capability | What It Does |
+| Before (typical marketing copy) | After (`egeo` factual structure) |
 | :--- | :--- |
-| **Multi-LLM Re-Ranker Simulator** | Evaluates paired before/after rank shifts (`original_rank - rewritten_rank`) across OpenRouter, OpenAI, Anthropic, Gemini, Ollama, or offline `mock`. Uses deterministic permutation shuffling to eliminate position bias. |
-| **Adversarial Defense Clause** | Flags manipulative copy, keyword stuffing, and prompt injections (`questionable_products`), proving that gains come from genuine factual clarity — not risky hacks. |
-| **Two-Stage Fact-Guard** | **Stage 1 (zero cost):** deterministic numeric/unit & compliance-keyword guard (`W`, `cm`, `kg`, `EUR`, `dishwasher-safe`, `BPA-free`, warranties). **Stage 2:** atomic claim entailment judge against ground-truth PIM specs (`strict=True` default). |
-| **Query-Blind Reflective Meta-Optimizer** | Splits queries into Train/Val, rewrites the listing **without ever seeing the queries**, repairs any factuality violations automatically, and promotes a new champion only when held-out validation rank improves with near-zero flag rate. |
-| **Statistical Rigor** | Reports 95% paired bootstrap confidence intervals, two-sided Wilcoxon signed-rank p-values, Top-1 / Top-3 recommendation share, and per-engine breakdowns. |
-| **Standalone HTML Pitch Reports** | Exports a single, zero-dependency HTML report with KPI cards, multi-LLM charts, side-by-side word diffs, and filterable query-level rationales — ready to email or present in a sales call. |
-| **Persona × Spec Pre-Testing** | Pre-tests $M$ product-spec/price concepts across $K$ consumer personas (`egeo pretest` / `pretest_specs` MCP tool) and exports a color-coded **Persona × Spec-Variant HTML Heatmap**. |
-| **Gate-1 Readiness & Schema.org JSON-LD** | Audits Cold-Start Trust signals (`rating`, `review_count`, `shipping_days`, `return_window_days`, `in_stock`, `third_party_mentions`), runs BM25 Gate-1 recall + vocabulary-gap analysis, and exports ready-to-embed **Schema.org `Product` JSON-LD** (`egeo readiness`). |
-| **Agentic-Native MCP Server** | Ships `egeo-mcp` (FastMCP) so Claude Desktop, Claude Code, Codex, Goose, and Antigravity can audit and optimize product feeds autonomously. |
-| **Catalog Feed Importers** | Converts **Shopify JSON** (`/products.json`) and **Google Merchant Center feeds** (RSS/Atom XML & TSV) directly into `egeo`-ready `ProductListing` JSON via `egeo import-feed`. |
-| **Resilient HTTP, Cache & Cost Guard** | Exponential backoff retries on `429`/`5xx`, SQLite content-hash caching (`.egeo_cache.db`, saving 60–80% on repeated runs), and a hard `max_cost_usd` budget cap. |
+| *"Elevate every evening meal into a culinary journey inspired by generations of passionate craftsmanship. Designed to bring warmth, joy, and effortless elegance to your modern kitchen table."* | **Best for:** Daily family cooking under €120.<br>- **Steel:** German X50CrMoV15 stainless (56 HRC), forged full-tang<br>- **Set:** 20 cm chef (210 g), 20 cm bread, 16 cm utility, 10 cm paring, beechwood block<br>- **Care:** Dishwasher-safe; POM riveted handles<br>- **Warranty:** 10 years, Made in Solingen<br>- **Not suitable for:** Frozen bones or hard squash rinds |
+
+Every fact on the right already sat in the product sheet. Nothing was invented. The difference is that an AI shopping assistant — and a busy human buyer — can now verify every constraint in two seconds.
 
 ---
 
-## Installation
+## What `egeo` does
 
-```bash
-pip install -e .          # Core package + CLI + MCP server
-pip install -e ".[dev]"   # Include pytest, ruff, mypy
-```
+`egeo` is an open-source Python tool (CLI, library, and MCP server) that runs on your own machine. It replaces guesswork with four plain checks:
 
-Requires Python `>=3.10`.
+1. **Measures your current rank (`egeo evaluate`)**
+   Places your product next to 5–9 real competitors, shuffles the order to remove position bias, and runs 20–50 realistic buyer queries across GPT, Claude, Gemini, DeepSeek, or Llama. You get your average rank before and after, a 95% confidence interval, Top-3 share, and an offline HTML report you can email to a client or team.
+
+2. **Rewrites without inventing facts (`egeo optimize` + `egeo audit-facts`)**
+   Improves your rewriting instructions on a training set of queries and tests the result on held-out queries — **without ever showing the queries to the writer**. Before any draft is accepted, a two-stage Fact-Guard checks every number, unit, warranty, and safety claim (`W`, `cm`, `kg`, `EUR`, `dishwasher-safe`, `BPA-free`, `IP68`) against your source product data. If anything is unverified, the draft is rejected.
+
+3. **Pre-tests product specs against buyer personas (`egeo pretest`)**
+   Before you commit to a price point or feature bundle (for example, *€89 with a 5-year warranty* vs. *€119 forged full-tang with a 10-year warranty*), test multiple concepts across different buyer personas and export a color-coded Persona × Spec HTML heatmap.
+
+4. **Checks whether agents can find and trust your listing (`egeo readiness`)**
+   Checks lexical retrieval recall (BM25) against competitors, flags missing buyer terms, audits cold-start trust fields (price, stock, shipping time, return window, reviews, third-party mentions), and exports ready-to-embed **Schema.org `Product` JSON-LD**.
+
+It also imports **Shopify JSON** (`/products.json`) and **Google Merchant Center feeds** (XML/TSV) directly via `egeo import-feed`, caches every API call in a local SQLite file (`.egeo_cache.db`), retries rate limits (`429`/`5xx`), and stops automatically if spending reaches your `max_cost_usd` limit.
 
 ---
 
-## Quickstart (2 Minutes)
+## What `egeo` does *not* do
 
-### 1. Zero-Cost Offline Demo (No API Key Needed)
+A good tool is honest about its boundaries:
 
-Bootstrap the built-in kitchen-knives demo dataset (1 target listing with fluffy storytelling copy + rich PIM specs, 9 competitors, 12 long-form constraint queries) and run a full optimization offline:
+- **It does not guarantee live rankings on Amazon or ChatGPT.** Live platforms change their retrievers, personalization, and location weighting frequently (*LIVE-GEO*, [arXiv:2611.01126](https://arxiv.org/abs/2611.01126); [arXiv:2610.24081](https://arxiv.org/abs/2610.24081)). `egeo` gives you a controlled, repeatable testbench — not a crystal ball.
+- **It does not replace human product testing.** When pre-testing specs across personas, LLM judges weigh written specifications more heavily than physical feel, brand prestige, or visual design.
+- **It will not write manipulative copy.** Every re-ranker prompt includes an adversarial defense clause that flags and penalizes prompt injections, keyword stuffing, and unbacked superlatives.
+
+---
+
+## Try it in 2 minutes (no API key required)
 
 ```bash
+pip install -e .
+
+# 1. Create a sample dataset (1 product, 9 competitors, 12 buyer queries)
 egeo init-demo --out ./demo
+
+# 2. Run a free offline optimization and open the HTML report
 egeo optimize --dataset ./demo --provider mock --max-iter 2 --out ./demo_results
+
+# 3. Try the 3x3 Persona x Spec pre-test heatmap offline
+egeo pretest --demo --provider mock --out ./pretest_demo
 ```
 
-Open `./demo_results/pitch_report.html` in any browser to inspect the interactive before/after report.
+Open `./demo_results/pitch_report.html` and `./pretest_demo/pretest_heatmap.html` in any browser. Both files are self-contained with zero external scripts.
 
-### 2. Run Against Real LLMs via OpenRouter (Recommended)
+---
 
-One API key unlocks all five E-GEO benchmark engines:
+## Run against real LLMs
+
+One **OpenRouter** key lets you test across GPT-5, Claude Sonnet 4.5, Gemini 3 Flash, DeepSeek V3.2, and Llama 4 Maverick:
 
 ```bash
 export OPENROUTER_API_KEY="sk-or-..."
@@ -100,49 +99,40 @@ egeo optimize \
   --out ./live_results
 ```
 
-You can also use `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or a local OpenAI-compatible endpoint via `OLLAMA_BASE_URL`.
-
-### 3. Run the Fact-Guard in CI/CD
-
-Block hallucinated product copy before it reaches Shopify, Shopware, Akeneo, or Amazon:
-
-```bash
-egeo audit-facts --original ./demo/product.json --rewritten ./live_results/optimized_product.json
-# Exits 0 on 100% factual grounding, 1 on any violation
-```
+You can also use direct keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) or a local OpenAI-compatible server (`OLLAMA_BASE_URL`).
 
 ---
 
-## Python API
+## Use from Python, CI/CD, or an AI Assistant (MCP)
+
+### Python
 
 ```python
 import egeo
 
 bundle = egeo.load_dataset("./demo")
-
-# 1. Optimize listing with query-blind reflective loop + strict Fact-Guard
 trace = egeo.optimize(
     target=bundle.target,
     candidate_sets=bundle.to_candidate_sets(),
-    engines=["openai/gpt-5", "anthropic/claude-sonnet-4.5", "google/gemini-3-flash-preview"],
-    provider="auto",   # Uses OPENROUTER_API_KEY, or pass provider="mock" offline
     max_iter=3,
     strict_factuality=True,
+    max_cost_usd=2.50,
 )
-
-print(f"Mean Rank Delta: {trace.val_report.mean_rank_delta:+.2f}")
-print(f"Top-3 Share: {trace.val_report.top3_rate_before:.0%} -> {trace.val_report.top3_rate_after:.0%}")
-print(f"Fact-Guard: {trace.val_report.factuality.summary}")
-
-# 2. Export zero-dependency HTML pitch report
+print(f"Rank change: {trace.val_report.mean_rank_delta:+.2f}")
+print(f"Fact-Guard:  {trace.val_report.factuality.summary}")
 egeo.render_report(trace.val_report, output_path="pitch_report.html")
 ```
 
----
+### CI/CD Fact-Check Gate
 
-## MCP Server (`egeo-mcp`)
+```bash
+# Exits 0 if every claim is grounded in source specs, 1 otherwise
+egeo audit-facts --original ./demo/product.json --rewritten ./live_results/optimized_product.json
+```
 
-Connect `egeo` to Claude Desktop, Claude Code, Cursor, Codex, or Antigravity:
+### MCP Server (`egeo-mcp`)
+
+Add `egeo-mcp` to Claude Desktop, Claude Code, Cursor, Codex, or Antigravity:
 
 ```json
 {
@@ -157,42 +147,27 @@ Connect `egeo` to Claude Desktop, Claude Code, Cursor, Codex, or Antigravity:
 }
 ```
 
-Exposed MCP tools:
-- `simulate_rerank` — Paired multi-LLM re-ranking simulation with 95% CI and adversarial flag rate.
-- `optimize_listing` — Query-blind reflective meta-optimizer with strict Fact-Guard gating.
-- `audit_factuality` — Two-stage hallucination & compliance check against ground-truth PIM specs.
-- `generate_pitch_report` — Renders a standalone HTML audit report from an `EvaluationReport` JSON payload.
-- `pretest_specs` — Pre-tests $M$ product-spec variants against $K$ consumer personas and optionally exports a standalone HTML heatmap.
-- `audit_agent_readiness` — Audits Gate-1 BM25 retrieval recall, Cold-Start Trust signals, and exports Schema.org `Product` JSON-LD.
-
-See [MCP Integration Guide](docs/guide/mcp-integration.md) for full schemas and agent prompts.
+Available MCP tools: `simulate_rerank`, `optimize_listing`, `audit_factuality`, `generate_pitch_report`, `pretest_specs`, and `audit_agent_readiness`. Ready-to-use agent skills live in [`skills/`](skills/).
 
 ---
 
-## Bundled Agent Skills
+## Open-source core vs. commercial extensions
 
-This repository ships ready-to-install agent skills under [`skills/`](skills/):
-
-- [`skills/egeo-audit`](skills/egeo-audit/SKILL.md) — Run before/after multi-LLM GEO audits and generate client-ready HTML pitch reports.
-- [`skills/egeo-optimize`](skills/egeo-optimize/SKILL.md) — Run query-blind reflective listing optimization on product feeds with Fact-Guard gating.
-- [`skills/egeo-fact-guard`](skills/egeo-fact-guard/SKILL.md) — Audit AI-generated or agency product copy against ground-truth PIM specs before publishing.
+- **`egeo` (MIT, this repository):** The full engine — simulation, meta-optimization, Fact-Guard, Persona × Spec pre-testing, Gate-1 readiness & Schema.org export, feed importers, CLI, MCP server, and HTML reports. Free to use commercially.
+- **`egeo.pro` hooks ([`egeo/pro/protocols.py`](egeo/pro/protocols.py)):** Optional extension interfaces for teams that want managed category query packs, live competitor scraping, or white-label agency branding.
 
 ---
 
-## Open-Core Architecture
+## Research behind `egeo`
 
-- **`egeo` (MIT, this repo):** Full simulation engine, two-stage Fact-Guard, reflective meta-optimizer, CLI, MCP server, local SQLite cache, and standalone HTML reporting.
-- **`egeo.pro` Extension Protocols ([`egeo/pro/protocols.py`](egeo/pro/protocols.py)):** Clean hook interfaces for optional commercial extensions (`BenchmarkPackProvider` for curated industry query packs, `CompetitorFeedProvider` for live Amazon/Google Shopping/Idealo feeds, `ReportBrandingProvider` for white-label agency reports).
+`egeo` is an independent, clean-room MIT implementation informed by 2026 peer-reviewed and preprint research (no code, prompts, or datasets from non-commercial repos are copied here):
 
----
+- **Two-stage re-ranking & storytelling penalty:** Bagga et al., *E-GEO: A Testbed for Generative Engine Optimization in E-Commerce* (NeurIPS 2026), [arXiv:2511.20867](https://arxiv.org/abs/2511.20867)
+- **Live-web retrieval & location variance:** Kong et al., *LIVE-GEO* ([arXiv:2611.01126](https://arxiv.org/abs/2611.01126)); Chen & Koudas ([arXiv:2610.24081](https://arxiv.org/abs/2610.24081))
+- **Seller manipulation & "Toolflation":** Tang et al., *Toolflation* ([arXiv:2610.28454](https://arxiv.org/abs/2610.28454)); Buecheler et al., *A Cue's Hidden Price* ([arXiv:2610.25843](https://arxiv.org/abs/2610.25843)); Kriplani & Wang ([arXiv:2611.04005](https://arxiv.org/abs/2611.04005))
+- **Shopping agent benchmarks & protocols:** Rachuri et al., *Visa Agentic Commerce Benchmark* ([arXiv:2612.03215](https://arxiv.org/abs/2612.03215)); Krishnamoorthy & Han ([arXiv:2611.22033](https://arxiv.org/abs/2611.22033)); You et al. ([arXiv:2612.03456](https://arxiv.org/abs/2612.03456))
 
-## Clean-Room Notice & Citation
-
-`egeo` is an independent, 100% clean-room MIT-licensed implementation of the methodology described in:
-
-> Puneet S. Bagga, Vivek F. Farias, Tamar Korkotashvili, Tianyi Peng, Yuhang Wu (2026). *E-GEO: A Testbed for Generative Engine Optimization in E-Commerce.* NeurIPS 2026, [arXiv:2511.20867](https://arxiv.org/abs/2511.20867).
-
-No code, prompts, or datasets from the non-commercial research repository are copied or redistributed here.
+See [Methodology](docs/guide/methodology.md) for how each finding maps to the code.
 
 ## License
 
