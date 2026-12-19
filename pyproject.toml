@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "egeo"
 version = "0.4.0"
-description = "Local-first Generative Engine Optimization (GEO) simulator, meta-optimizer, fact-guard, and MCP server for e-commerce."
+description = "Test and improve how AI shopping assistants rank your products — without inventing facts. Python CLI, library & MCP server."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
