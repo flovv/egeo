@@ -1,5 +1,9 @@
 <p align="left">
-  <img src="assets/egeo-logo-lockup.svg" alt="egeo logo" width="210" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/egeo-logo-lockup-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/egeo-logo-lockup-light.svg" />
+    <img src="assets/egeo-logo-lockup-light.svg" alt="EGEO logo" width="220" />
+  </picture>
 </p>
 
 **Test and improve how AI shopping assistants rank your products — before you rewrite a single page or manufacture a new SKU.**
