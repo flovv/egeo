@@ -1,6 +1,6 @@
-# egeo Design System (v1.0)
+# EGEO Design System (v2.0 — Wafu / Japanese Palette)
 
-`egeo` is a measurement tool, not a hype machine. Its visual language borrows from **Swiss editorial grids** and **precision lab instruments**: light paper surfaces, hairline rules, high-contrast ink, tabular numbers, and zero decorative gradients.
+**EGEO** is built to feel like a Tokyo financial newspaper meets an autonomous agent lab: warm paper, heavy charcoal ink, unmistakable vermilion signal, tight ALL CAPS display typography, and zero decorative fluff.
 
 ---
 
@@ -8,62 +8,62 @@
 
 | Asset | File | Use |
 | :--- | :--- | :--- |
-| **Logo Mark** | [`assets/egeo-logo-mark.jpg`](../assets/egeo-logo-mark.jpg) · [SVG](../assets/egeo-logo-mark.svg) | Favicon, GitHub avatar, compact icons (≥ 16px) |
-| **Logo Lockup** | [`assets/egeo-logo-lockup.jpg`](../assets/egeo-logo-lockup.jpg) · [SVG](../assets/egeo-logo-lockup.svg) | README header, docs navigation, pitch reports |
-| **Design System Board** | [`assets/egeo-design-system.jpg`](../assets/egeo-design-system.jpg) | Visual reference for tokens, type, and components |
-| **Social Preview (OG)** | [`assets/egeo-social-preview.jpg`](../assets/egeo-social-preview.jpg) | GitHub Social Preview & link unfurls |
+| **Logo Mark (1:1)** | [`assets/egeo-logo-mark.jpg`](../assets/egeo-logo-mark.jpg) · [SVG](../assets/egeo-logo-mark.svg) | Favicon, GitHub avatar, compact icons (≥ 20px) |
+| **Logo Lockup (16:9)** | [`assets/egeo-logo-lockup.jpg`](../assets/egeo-logo-lockup.jpg) · [SVG](../assets/egeo-logo-lockup.svg) | README header, docs navigation, pitch reports |
+| **Design System Board** | [`assets/egeo-design-system.jpg`](../assets/egeo-design-system.jpg) | Visual reference for palette, type, and components |
+| **Social Preview (OG)** | [`assets/egeo-social-preview.jpg`](../assets/egeo-social-preview.jpg) | Dark Sumi banner for GitHub Social Preview & link unfurls |
 
-![egeo Design System Control Board](../assets/egeo-design-system.jpg)
-
----
-
-## 1. Logo Usage
-
-The `egeo` mark represents a ranked product list shaped like an abstract lowercase **e**:
-- **Top bar** — Signal Cobalt (`#2563EB`), elevated in width to show rank lift.
-- **Verification dot** — Verified Green (`#15803D`), representing Fact-Guard verification.
-- **Lower two bars** — Slate Ink (`#0F172A`), representing competing candidates.
-
-### Rules
-- **Clear space:** Maintain padding equal to at least **1× the height of a single bar** on all sides.
-- **Minimum size:** `16×16px` for the mark (`egeo-logo-mark.svg`), `96px` wide for the lockup (`egeo-logo-lockup.svg`).
-- **Backgrounds:** Use on Paper Canvas (`#F8FAFC`) or Pure White (`#FFFFFF`). On dark backgrounds, swap the two Slate Ink bars to `#F8FAFC`.
-- **Do not:** Add drop shadows, gradients, outlines, rotation, or rearrange the bar colors.
-
-![egeo Logo Lockup](../assets/egeo-logo-lockup.jpg)
+![EGEO Design System v2.0](../assets/egeo-design-system.jpg)
 
 ---
 
-## 2. Color Tokens
+## 1. Logo & Iconography
 
-Matches the inline CSS custom properties used in `egeo/io/report.py`:
+The **EGEO** mark fuses two ideas inside a bold Hanko-inspired square stamp:
+- **Markets:** Four rising **Sumi Ink (`#1C1917`)** bar columns — representing competing listings, bids, and rank order.
+- **Agents:** A sharp **Shu-iro Vermilion (`#D9381E`)** autonomous node and upward routing arrow cutting across the market columns.
+- **Wordmark:** Always set in **ALL CAPS, EXTRA BOLD (`EGEO`, weight `800–900`)** with tight editorial authority.
 
-| Token | Hex | Tint / Surface | Role |
-| :--- | :--- | :--- | :--- |
-| `--color-accent` | `#2563EB` | `#EFF6FF` | Primary brand accent, active links, primary CTAs |
-| `--color-ink` | `#0F172A` | — | Headings, primary body copy, ranking bars |
-| `--color-muted` | `#64748B` | `#F1F5F9` | Metadata, table headers, secondary captions |
-| `--color-canvas` | `#F8FAFC` | — | Page background (Paper Canvas) |
-| `--color-surface` | `#FFFFFF` | — | Elevated cards, tables, modals |
-| `--color-border` | `#E2E8F0` | — | 1px hairline borders and grid dividers |
-| `--color-verified` | `#15803D` | `#DCFCE7` | Positive rank delta, Top-3 heatmap, Fact-Guard PASSED |
-| `--color-caution` | `#A16207` | `#FEF9C3` | Mid-pack rank (#4–#6), warnings, review needed |
-| `--color-flag` | `#B91C1C` | `#FEE2E2` | Rank drop, bottom heatmap, Fact-Guard FAILED, diff deletions |
+![EGEO Logo Lockup](../assets/egeo-logo-lockup.jpg)
+
+### Usage Rules
+- **Clear space:** At least `1×` frame stroke width on all sides.
+- **Minimum size:** `20×20px` for the mark, `110px` wide for the lockup.
+- **Light surface:** Washi Paper (`#F6F2EA`) or Pure White (`#FFFFFF`) with Sumi bars and Vermilion arrow.
+- **Dark surface:** Sumi Ink (`#1C1917`) with Washi bars/frame and Vermilion arrow (as shown in `egeo-social-preview.jpg`).
+- **Do not:** Lowercase the wordmark in logos, replace Vermilion with neon/blue, or add drop shadows/gradients.
+
+---
+
+## 2. Japanese Color Palette (*Wafu / Nihon no Iro*)
+
+| Token | Traditional Name | Hex | Tint / Surface | Role |
+| :--- | :--- | :--- | :--- | :--- |
+| `--egeo-accent` | **Shu-iro (朱色)** · Vermilion Seal | `#D9381E` | `#FCEAE6` | Primary brand accent, agent arrow, primary CTAs, accent rules |
+| `--egeo-ink` | **Sumi-iro (墨色)** · Sumi Ink | `#1C1917` | `#292524` | Primary typography, market bars, dark banners, secondary CTAs |
+| `--egeo-canvas` | **Washi (和紙)** · Warm Paper | `#F6F2EA` | `#FFFFFF` | Page background canvas (warm editorial paper) |
+| `--egeo-border` | **Suna-iro (砂色)** · Warm Sand | `#DDD5C7` | — | 1px hairline borders and grid dividers |
+| `--egeo-muted` | **Nezumi-iro (鼠色)** · Ink Gray | `#6E665E` | `#EDE8DF` | Metadata, table headers, subtle labels |
+| `--egeo-indigo` | **Ai-iro (藍色)** · Deep Indigo | `#1F3A5F` | `#E6ECF2` | Secondary data & agent routing highlights |
+| `--egeo-verified` | **Tokiwa-iro (常磐色)** · Evergreen | `#2A6F4E` | `#E1EFE8` | Positive rank delta, Top-3 heatmap, `FACT-GUARD PASSED` |
+| `--egeo-caution` | **Yamabuki (山吹色)** · Amber | `#C27D14` | `#FBF0D9` | Mid-pack rank (#4–#6), warnings |
+| `--egeo-flag` | **Enji-iro (臙脂色)** · Deep Crimson | `#9E2A2B` | `#F8E3E3` | Rank drop, bottom heatmap, `FACT-GUARD FAILED`, diff deletions |
 
 ```css
 :root {
-  --egeo-accent: #2563eb;
-  --egeo-ink: #0f172a;
-  --egeo-muted: #64748b;
-  --egeo-canvas: #f8fafc;
+  --egeo-accent: #d9381e;
+  --egeo-ink: #1c1917;
+  --egeo-canvas: #f6f2ea;
   --egeo-surface: #ffffff;
-  --egeo-border: #e2e8f0;
-  --egeo-verified: #15803d;
-  --egeo-verified-bg: #dcfce7;
-  --egeo-caution: #a16207;
-  --egeo-caution-bg: #fef9c3;
-  --egeo-flag: #b91c1c;
-  --egeo-flag-bg: #fee2e2;
+  --egeo-border: #ddd5c7;
+  --egeo-muted: #6e665e;
+  --egeo-indigo: #1f3a5f;
+  --egeo-verified: #2a6f4e;
+  --egeo-verified-bg: #e1efe8;
+  --egeo-caution: #c27d14;
+  --egeo-caution-bg: #fbf0d9;
+  --egeo-flag: #9e2a2b;
+  --egeo-flag-bg: #f8e3e3;
 }
 ```
 
@@ -71,33 +71,22 @@ Matches the inline CSS custom properties used in `egeo/io/report.py`:
 
 ## 3. Typography
 
-- **UI & Headings:** `Inter`, `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
-- **Data, Code, Ranks & IDs:** `JetBrains Mono`, `ui-monospace, SFMono-Regular, Menlo, monospace`
-- Always enable `font-variant-numeric: tabular-nums;` on rank columns, deltas (`+4.3`), percentages, and USD cost readouts so rows align vertically.
-
-| Style | Font | Size / Weight | Line Height | Example |
-| :--- | :--- | :--- | :--- | :--- |
-| Display / H1 | Inter | `26–32px` / `700–800` | `1.2` | `Product Ranking Report` |
-| Section H2 | Inter | `18px` / `700` | `1.3` | `Multi-LLM Re-Ranker Breakdown` |
-| Body | Inter | `14px` / `400` | `1.5` | Plain factual descriptions |
-| KPI Value | Inter / Mono | `28–30px` / `800` | `1.1` | `#6.4 → #2.1` |
-| Label / Kicker | Inter | `12px` / `600` UPPER | `1.2` | `FACT-GUARD VERIFICATION` |
-| Metric / Code | JetBrains Mono | `12–13px` / `500` | `1.4` | `+4.3 ranks` |
+- **Display / Wordmark:** `Inter`, `'Helvetica Neue'`, `Arial`, sans-serif — **ALL CAPS, weight `800–900`**, tight tracking (`0.01em–0.02em`).
+- **UI Labels / Kickers:** **ALL CAPS**, `11–12px`, weight `700`, letter-spacing `0.08em`.
+- **Body:** `Inter`, `14px`, weight `400`, line-height `1.5`.
+- **Metrics / Code / Ranks:** `JetBrains Mono`, `ui-monospace, SFMono-Regular, Menlo, monospace` with `font-variant-numeric: tabular-nums;`.
 
 ---
 
-## 4. Layout, Spacing & Radius
+## 4. Layout & Components
 
-- **Base spacing unit:** `4px` (`8`, `12`, `16`, `20`, `24`, `32`, `48px` scale).
-- **Max content width:** `1120px` (audit reports) / `1180px` (heatmap matrices).
-- **Border radius:** `12px` (cards), `8px` (buttons, heatmap cells, diff boxes), `999px` (status pills).
-- **Elevation:** Prefer `1px solid #E2E8F0` hairline borders over heavy shadows. Keep shadow subtle (`0 1px 2px rgba(15, 23, 42, 0.04)`).
+- **Grid:** Sharp editorial layout with `1px solid #DDD5C7` hairline rules.
+- **Border radius:** `4px–8px` (architectural, crisp — avoid puffy consumer rounded cards), `999px` only for compact status pills if needed.
+- **Elevation:** Flat surfaces separated by contrast (`#FFFFFF` on `#F6F2EA` or `#F6F2EA` on `#1C1917`), zero heavy drop shadows.
+- **Buttons:** Primary = solid **Shu-iro `#D9381E`** uppercase white text (`RUN AUDIT`); Secondary = solid **Sumi `#1C1917`** uppercase Washi text (`PRETEST SPECS`).
 
 ---
 
-## 5. Voice & Copy Rules
+## 5. Social Preview (Dark Sumi Variant)
 
-Following the Ogilvy-style README:
-1. **Specific numbers over adjectives:** Write `Mean rank #6.4 → #2.1 (+4.3)` instead of *"Dramatic ranking improvement."*
-2. **State boundaries plainly:** Always show confidence intervals, flag rates, and Fact-Guard verdicts alongside rank gains.
-3. **Never hype:** No purple neon gradients, no sparkle icons, no unverifiable claims.
+![EGEO GitHub Social Preview](../assets/egeo-social-preview.jpg)

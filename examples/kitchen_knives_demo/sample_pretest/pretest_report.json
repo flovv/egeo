@@ -17,6 +17,12 @@
         "currency": "EUR",
         "brand": "SolingenCraft",
         "url": null,
+        "rating": null,
+        "review_count": null,
+        "shipping_days": null,
+        "return_window_days": null,
+        "in_stock": true,
+        "third_party_mentions": [],
         "metadata": {}
       }
     },
@@ -40,6 +46,12 @@
         "currency": "EUR",
         "brand": "SolingenCraft",
         "url": null,
+        "rating": null,
+        "review_count": null,
+        "shipping_days": null,
+        "return_window_days": null,
+        "in_stock": true,
+        "third_party_mentions": [],
         "metadata": {}
       }
     },
@@ -68,6 +80,12 @@
         "currency": "EUR",
         "brand": "SolingenCraft",
         "url": null,
+        "rating": null,
+        "review_count": null,
+        "shipping_days": null,
+        "return_window_days": null,
+        "in_stock": true,
+        "third_party_mentions": [],
         "metadata": {}
       }
     }

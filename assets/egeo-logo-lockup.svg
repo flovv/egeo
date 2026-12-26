@@ -1,11 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" width="360" height="112" role="img" aria-label="egeo logo lockup">
-  <!-- 3-bar ranking mark -->
-  <g transform="translate(8, 12) scale(0.70)">
-    <rect x="16" y="28" width="66" height="16" rx="8" fill="#2563EB"/>
-    <circle cx="97" cy="36" r="8" fill="#15803D"/>
-    <rect x="16" y="56" width="52" height="16" rx="8" fill="#0F172A"/>
-    <rect x="16" y="84" width="52" height="16" rx="8" fill="#0F172A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 112" width="380" height="112" role="img" aria-label="EGEO logo lockup">
+  <!-- Bold Hanko-inspired Markets + Agents emblem -->
+  <g transform="translate(8, 12) scale(0.68)">
+    <rect x="14" y="14" width="100" height="100" fill="#F6F2EA" stroke="#1C1917" stroke-width="10"/>
+    <rect x="28" y="76" width="12" height="28" fill="#1C1917"/>
+    <rect x="46" y="62" width="12" height="42" fill="#1C1917"/>
+    <rect x="64" y="48" width="12" height="56" fill="#1C1917"/>
+    <rect x="82" y="34" width="12" height="70" fill="#1C1917"/>
+    <line x1="20" y1="104" x2="96" y2="34" stroke="#F6F2EA" stroke-width="13"/>
+    <line x1="20" y1="104" x2="94" y2="36" stroke="#D9381E" stroke-width="8"/>
+    <polygon points="103,27 78,31 94,49" fill="#D9381E"/>
+    <circle cx="48" cy="78" r="12" fill="#F6F2EA"/>
+    <circle cx="48" cy="78" r="8" fill="#D9381E"/>
   </g>
-  <!-- Wordmark -->
-  <text x="108" y="74" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="800" letter-spacing="-0.03em">egeo</text>
+  <!-- Extra-Bold ALL CAPS Wordmark -->
+  <text x="108" y="75" fill="#1C1917" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="900" letter-spacing="0.02em">EGEO</text>
+  <!-- Vermilion rule -->
+  <rect x="108" y="85" width="212" height="4" fill="#D9381E"/>
 </svg>
