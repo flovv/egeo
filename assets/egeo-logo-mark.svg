@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="egeo logo mark">
+  <!-- Top elevated ranking bar (Signal Cobalt) + verification dot (Verified Green) -->
+  <rect x="20" y="28" width="66" height="16" rx="8" fill="#2563EB"/>
+  <circle cx="101" cy="36" r="8" fill="#15803D"/>
+  <!-- Lower ranking bars (Slate Ink) -->
+  <rect x="20" y="56" width="52" height="16" rx="8" fill="#0F172A"/>
+  <rect x="20" y="84" width="52" height="16" rx="8" fill="#0F172A"/>
+</svg>

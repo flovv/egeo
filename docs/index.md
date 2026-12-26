@@ -11,6 +11,7 @@ Welcome to **`egeo`** — the local-first, open-core Generative Engine Optimizat
 | **[Methodology & Architecture](guide/methodology.md)** | Deep dive into Two-Stage RAG Re-Ranking, Position-Bias Shuffling, Adversarial Defense Clauses, Two-Stage Fact-Guard, GEPA Reflective Meta-Optimization, and Bootstrap/Wilcoxon statistics. |
 | **[CLI & Data Format Reference](guide/cli-reference.md)** | Every `egeo` command, flag, exit code, and JSON/CSV/JSONL schema. |
 | **[MCP Server & Agent Integration](guide/mcp-integration.md)** | Connecting `egeo-mcp` to Claude Desktop, Claude Code, Cursor, Codex, and Antigravity, plus bundled agent skills. |
+| **[Design System & Brand Assets](design-system.md)** | Logo marks, SVG/JPG control images, color tokens, typography scale, spacing rules, and voice guidelines. |
 
 ## Core Design Principles
 

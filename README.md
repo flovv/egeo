@@ -1,4 +1,6 @@
-# egeo
+<p align="left">
+  <img src="assets/egeo-logo-lockup.svg" alt="egeo logo" width="210" />
+</p>
 
 **Test and improve how AI shopping assistants rank your products — before you rewrite a single page or manufacture a new SKU.**
 
@@ -7,7 +9,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![MCP Server](https://img.shields.io/badge/MCP-egeo--mcp-6366f1.svg)](docs/guide/mcp-integration.md)
 
-[Docs](docs/index.md) · [Quickstart](docs/guide/quickstart.md) · [Use Cases](docs/guide/use-cases.md) · [Methodology](docs/guide/methodology.md) · [CLI Reference](docs/guide/cli-reference.md) · [MCP Setup](docs/guide/mcp-integration.md)
+[Docs](docs/index.md) · [Quickstart](docs/guide/quickstart.md) · [Use Cases](docs/guide/use-cases.md) · [Methodology](docs/guide/methodology.md) · [CLI Reference](docs/guide/cli-reference.md) · [MCP Setup](docs/guide/mcp-integration.md) · [Design System](docs/design-system.md)
 
 ---
 
